@@ -365,7 +365,7 @@ extension Color {
     var rgbHex: Int? {
         #if os(iOS)
         var r: CGFloat = 0, g: CGFloat = 0, b: CGFloat = 0, a: CGFloat = 0
-        guard UIColor(self).getRed(&r, &g, &b, &a) else { return nil }
+        guard UIColor(self).getRed(&r, green: &g, blue: &b, alpha: &a) else { return nil }
         #else
         guard let c = NSColor(self).usingColorSpace(.sRGB) else { return nil }
         let r = c.redComponent, g = c.greenComponent, b = c.blueComponent
