@@ -51,24 +51,24 @@ Brief complet : [docs/brief.md](docs/brief.md). Historique des décisions : [doc
 
 ## État du projet
 
-**Vague 1, étape 0 : validation.** Aucun code Swift écrit, volontairement.
+**Vague 1 : conception validée, prêt à coder.** Aucun code Swift écrit pour l'instant.
 
 Fait :
 - [x] Dépôt Git local, brief, CLAUDE.md, journal
 - [x] Étude de faisabilité des secondes en direct
 - [x] Maquettes HTML des quatre styles (petit, moyen, écran verrouillé ; clair et sombre ; état final)
-- [x] Proposition d'architecture
-
-En attente de l'utilisateur :
-- [ ] Création du dépôt GitHub privé, impossible depuis la session cloud, puis poussée
-- [ ] Choix et ajustement des styles
+- [x] Architecture validée
 - [x] Arbitrages : `04 : 12 : 57` dans l'app, jours en blocs de 24 h, iOS 26 et macOS 26
-- [ ] Validation de l'architecture et des points ouverts (voir ci-dessous)
+- [x] Styles et polices choisis
+- [x] Identifiants : `io.terra-incognita.hora`, `group.io.terra-incognita.hora`, `iCloud.io.terra-incognita.hora`
+
+En attente :
+- [ ] Dépôt GitHub `Terra-IncognitaAPPS/Hora` à créer à la main (la session cloud ne peut pas créer de dépôt), puis poussée
 
 Points ouverts :
 - Aucun bloquant de conception. Le reste se tranche sur appareil (voir faisabilite-widgets.md).
 
-Prochaine étape après validation : projet Xcode, paquet `HoraKit` (temps et typographie, avec tests), puis un widget de test minimal sur appareil pour lever les inconnues listées dans `docs/faisabilite-widgets.md`.
+Prochaine étape : projet Xcode, paquet `HoraKit` (temps et typographie, avec tests), puis un widget de test minimal sur appareil pour lever les inconnues listées dans `docs/faisabilite-widgets.md`.
 
 ## Conventions
 
