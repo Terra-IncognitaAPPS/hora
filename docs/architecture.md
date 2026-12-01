@@ -1,6 +1,6 @@
 # Architecture proposée
 
-Proposition à valider, pas encore codée.
+Validée le 1er décembre 2026, pas encore codée.
 
 ## Principe directeur : une seule fonction de rendu
 
@@ -67,7 +67,7 @@ Les contraintes de CloudKit sont les suivantes : toutes les propriétés doivent
 
 ## Groupe d'app et stockage
 
-- Groupe d'app `group.<préfixe>.hora`, conteneur iCloud `iCloud.<préfixe>.hora` (les identifiants restent à fixer).
+- App `io.terra-incognita.hora`, extension `io.terra-incognita.hora.widgets`, groupe d'app `group.io.terra-incognita.hora`, conteneur iCloud `iCloud.io.terra-incognita.hora`.
 - **L'app** ouvre le magasin dans le conteneur du groupe, avec `ModelConfiguration(groupContainer: .identifier(…), cloudKitDatabase: .private(…))`. C'est elle seule qui synchronise.
 - **L'extension** ouvre le *même fichier*, avec `cloudKitDatabase: .none`, en lecture seule. Un ingénieur Apple le recommande sur les forums : le widget ne doit pas synchroniser, c'est le rôle de l'app.
 - Quand des données changent, l'app appelle `WidgetCenter.shared.reloadAllTimelines()`. Cela vaut pour une modification locale comme pour un changement distant (`NSPersistentStoreRemoteChange`).
