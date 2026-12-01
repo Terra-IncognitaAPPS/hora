@@ -56,7 +56,7 @@ entrée à t0 : jours = ⌊(cible − t0) / 86 400⌋
 ## Conséquences pour la mise en page des styles
 
 1. **Le minuteur s'écrit `4:12:57`** dans tous les widgets avec secondes. Les maquettes ont un bouton « WidgetKit / Idéal » pour comparer les deux formats. Le format `04 : 12 : 57` reste possible dans l'app (atelier, pendule, affiche), où Hora dessine chaque seconde lui-même.
-   Faut-il alors garder `4:12:57` partout, par cohérence ? C'est à décider.
+   **Décidé** : l'app utilise `04 : 12 : 57`, les widgets avec secondes `4:12:57`.
 2. **Les chiffres ne bougent pas à la seconde** : les chiffres tabulaires suffisent. La largeur change seulement aux transitions rares : `10:00:00` → `9:59:59` une fois par jour, et le passage de 100 à 99 jours. Une mise en page centrée ou ferrée à gauche absorbe ces changements.
    Un minuteur ferré à droite demande un cadre de largeur fixe, calculé sur `23:59:59` dans la police du style. C'est le cas du Grotesque.
 3. **Les polices doivent réellement posséder `tnum`.** Vérification faite dans les fichiers :

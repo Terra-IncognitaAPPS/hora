@@ -31,7 +31,10 @@ Brief complet : [docs/brief.md](docs/brief.md). Historique des décisions : [doc
 
 ## Contraintes techniques établies
 
-- Les secondes en direct passent par `Text(timerInterval:countsDown:)`, au format **`4:12:57`** : heure sans zéro initial, séparateurs non réglables. Le format `04 : 12 : 57` n'est possible que dans l'app.
+- Les secondes en direct passent par `Text(timerInterval:countsDown:)`, au format **`4:12:57`**, imposé par le système dans les widgets.
+- **Dans l'app, le minuteur s'écrit `04 : 12 : 57`** (décidé) : heure sur deux chiffres, espaces fines autour des deux-points.
+- **Les jours sont des blocs de 24 h** (décidé) : le compte reste continu au passage à l'heure d'été.
+- **Versions minimales : iOS 26 et macOS 26** (décidé).
 - Les jours ne passent pas par le minuteur : une entrée de chronologie à chaque changement de jour. L'intervalle du minuteur reste toujours sous 24 h.
 - Dans un widget, le texte minuterie s'étire sur toute la largeur : lui donner un cadre fixe et un `multilineTextAlignment`.
 - Écran verrouillé : rendu monochrome imposé. Le widget en ligne utilise la police du système. En mode toujours allumé, les secondes sont masquées : afficher les jours seuls.
@@ -59,12 +62,11 @@ Fait :
 En attente de l'utilisateur :
 - [ ] Création du dépôt GitHub privé, impossible depuis la session cloud, puis poussée
 - [ ] Choix et ajustement des styles
+- [x] Arbitrages : `04 : 12 : 57` dans l'app, jours en blocs de 24 h, iOS 26 et macOS 26
 - [ ] Validation de l'architecture et des points ouverts (voir ci-dessous)
 
 Points ouverts :
-- Minuteur `4:12:57` partout, ou `04 : 12 : 57` dans l'app ?
-- Jours en blocs de 24 h, ou jours calendaires ?
-- Versions minimales iOS 26 et macOS 26 ?
+- Choix des polices : EB Garamond pour l'Éditorial, « J−127 » pour Machine
 - Identifiants (bundle, groupe d'app, conteneur iCloud)
 - Synchronisation du widget Mac quand l'app Mac est fermée
 

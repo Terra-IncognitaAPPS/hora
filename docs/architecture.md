@@ -7,7 +7,7 @@ Proposition à valider, pas encore codée.
 Une même vue SwiftUI, `CountdownFace`, dessine un compteur à partir de quatre éléments : un style, une taille, un ton et un instant. Les widgets, l'atelier, la liste, la pendule et l'affiche l'appellent tous. L'aperçu de l'atelier est donc *exactement* le widget, comme une épreuve d'imprimerie. Le rendu diffère seulement par la source du temps :
 
 - **dans un widget** : le texte minuterie du système, avec les jours fournis par la chronologie ;
-- **dans l'app** : un `TimelineView(.periodic(by: 1))`. Le format libre (`04 : 12 : 57`) y est possible.
+- **dans l'app** : un `TimelineView(.periodic(by: 1))`, au format `04 : 12 : 57` (décidé).
 
 ## Cibles Xcode
 
@@ -26,7 +26,7 @@ Hora.xcodeproj
 
 Les cibles Swift sont minimales. Tout ce qui se teste vit dans `HoraKit`, sous forme de tests unitaires sur le calcul du temps : changement d'heure, fuseaux, passage de la date.
 
-**Versions minimales proposées : iOS 26 et macOS 26.** iOS 27 est sorti, et iOS 26 apporte le rendu « accented » de Liquid Glass. Rien n'impose de remonter plus loin ; à confirmer.
+**Versions minimales : iOS 26 et macOS 26** (décidé).
 
 ## Modèle de données (SwiftData + CloudKit)
 
@@ -62,7 +62,7 @@ Les contraintes de CloudKit sont les suivantes : toutes les propriétés doivent
 ```
 
 - **« Ce qui est arrivé »** n'est pas une entité à part. C'est une requête : les compteurs `until` dont `targetDate < maintenant`, triés par date. Il n'y a ni double écriture ni état à synchroniser.
-- **Les jours** : je propose des blocs de 24 h (86 400 s), cohérents avec le minuteur. L'autre option, ce sont des jours calendaires dans le fuseau du compteur : elle est plus juste au changement d'heure, mais introduit une heure « fantôme » deux fois par an. À trancher ; voir le journal.
+- **Les jours** sont des blocs de 24 h (86 400 s), comptés sur l'instant absolu : le compte reste continu au passage à l'heure d'été (décidé, voir le journal).
 - Le singleton `Preferences` est dédoublonné au lancement. CloudKit peut créer deux instances si deux appareils démarrent hors ligne.
 
 ## Groupe d'app et stockage
