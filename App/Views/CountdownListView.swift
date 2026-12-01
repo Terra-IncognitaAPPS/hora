@@ -71,9 +71,11 @@ struct ProofCard: View {
         let size = family.proofSize
         CountdownFace(content: content, family: family, colors: colors)
             .padding(16)
+            .environment(\.faceOuterMargins, EdgeInsets(top: 16, leading: 16, bottom: 16, trailing: 16))
             .aspectRatio(size.width / size.height, contentMode: .fit)
             .frame(maxWidth: .infinity)
             .background(colors.background, in: RoundedRectangle(cornerRadius: 22, style: .continuous))
+            .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
             .contentShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
     }
 }

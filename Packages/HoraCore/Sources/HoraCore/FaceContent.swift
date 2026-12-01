@@ -82,6 +82,13 @@ public enum FaceContentBuilder {
             }
         }
 
+        if style == .motamot {
+            // Le compte en toutes lettres : « cent vingt-sept jours ».
+            let value = snapshot.precision == .weeksDays ? r.weeks : (Int(primary) ?? r.days)
+            primary = "\(TextLayout.spelled(value, lang)) \(unit)"
+            unit = ""
+        }
+
         if style == .machine {
             let value = snapshot.precision == .weeksDays ? r.weeks : (Int(primary) ?? r.days)
             primary = HoraFormat.machineCount(value, direction: r.effectiveDirection, lang)

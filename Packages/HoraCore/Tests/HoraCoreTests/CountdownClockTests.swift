@@ -328,3 +328,45 @@ final class PaletteTests: XCTestCase {
         XCTAssertNil(loaded[0].customColors)
     }
 }
+
+final class TextLayoutTests: XCTestCase {
+    func testMottoLines() {
+        XCTAssertEqual(TextLayout.lines("Every Second Counts"), ["Every", "Second", "Counts"])
+        XCTAssertEqual(TextLayout.lines("Amsterdam"), ["Ams", "ter", "dam"])
+        XCTAssertEqual(TextLayout.lines("Amsterdam", maxLines: 2), ["Amsterdam"])
+        XCTAssertEqual(TextLayout.lines("Encore"), ["Enc", "ore"])
+        XCTAssertEqual(TextLayout.lines("Avant la sortie du livre").count, 4)
+        XCTAssertEqual(TextLayout.lines("Every Second Counts", maxLines: 2).count, 2)
+        XCTAssertEqual(TextLayout.lines("  "), [])
+    }
+
+    func testFrenchSpelling() {
+        let cases: [(Int, String)] = [
+            (0, "zéro"), (1, "un"), (17, "dix-sept"), (21, "vingt et un"), (71, "soixante et onze"),
+            (80, "quatre-vingts"), (81, "quatre-vingt-un"), (91, "quatre-vingt-onze"), (100, "cent"),
+            (127, "cent vingt-sept"), (200, "deux cents"), (365, "trois cent soixante-cinq"),
+            (1000, "mille"), (2027, "deux mille vingt-sept"), (80_000, "quatre-vingt mille"), (200_000, "deux cent mille"),
+        ]
+        for (n, expected) in cases { XCTAssertEqual(TextLayout.spelled(n, .fr), expected, "\(n)") }
+    }
+
+    func testEnglishSpelling() {
+        XCTAssertEqual(TextLayout.spelled(127, .en), "one hundred twenty-seven")
+        XCTAssertEqual(TextLayout.spelled(40, .en), "forty")
+        XCTAssertEqual(TextLayout.spelled(2027, .en), "two thousand twenty-seven")
+    }
+
+    func testMotAMotContent() {
+        let now = Date(timeIntervalSince1970: 1_800_000_000)
+        let s = CountdownSnapshot(motto: "M", target: now.addingTimeInterval(127 * 86_400 + 100), style: .motamot)
+        let c = FaceContentBuilder.make(s, at: now, rendering: .widgetLive, language: .fr)
+        XCTAssertEqual(c.primary, "cent vingt-sept jours")
+        XCTAssertEqual(c.unit, "")
+    }
+
+    func testTexture() {
+        XCTAssertEqual(PaletteColors.mix(0x000000, 0xFFFFFF, 0.5), 0x808080)
+        XCTAssertEqual(PaletteColors(0xC4361A, 0xF6EEE3, 0).texture, PaletteColors.mix(0xC4361A, 0xF6EEE3, 0.16))
+        for style in StyleID.allCases { XCTAssertNotNil(PaletteLibrary.palette(id: PaletteLibrary.defaultID(for: style))) }
+    }
+}

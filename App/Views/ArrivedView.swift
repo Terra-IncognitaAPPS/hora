@@ -78,6 +78,10 @@ struct ArrivedRow: View {
 
     private var specs: (TypeSpec, TypeSpec) {
         switch snapshot.style {
+        case .manifeste, .motamot: (StyleBook.Manifeste.unit, StyleBook.Manifeste.unit)
+        case .contour: (StyleBook.Contour.number, StyleBook.Contour.timer)
+        case .defonce: (StyleBook.Defonce.number, StyleBook.Defonce.timer)
+        case .debord: (StyleBook.Debord.number, StyleBook.Debord.timer)
         case .affiche: (StyleBook.Affiche.unit, StyleBook.Affiche.date)
         case .signal: (StyleBook.Signal.motto, StyleBook.Signal.date)
         case .large: (StyleBook.Large.arrival, StyleBook.Large.date)

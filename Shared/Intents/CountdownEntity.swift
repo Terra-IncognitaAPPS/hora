@@ -49,11 +49,16 @@ struct CountdownQuery: EntityStringQuery {
 
 /// Style d'un widget : celui du compteur, ou une surcharge.
 enum StyleChoice: String, AppEnum {
-    case countdown, affiche, signal, large, didone, grotesque, machine, editorial
+    case countdown, manifeste, contour, defonce, debord, motamot, affiche, signal, large, didone, grotesque, machine, editorial
 
     static let typeDisplayRepresentation: TypeDisplayRepresentation = "Style"
     static let caseDisplayRepresentations: [StyleChoice: DisplayRepresentation] = [
         .countdown: "Celui du compteur",
+        .manifeste: "Manifeste",
+        .contour: "Contour",
+        .defonce: "Défonce",
+        .debord: "Débord",
+        .motamot: "Mot à mot",
         .affiche: "Affiche",
         .signal: "Signalétique",
         .large: "Large",

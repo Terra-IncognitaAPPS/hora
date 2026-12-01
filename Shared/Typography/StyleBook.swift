@@ -5,6 +5,37 @@ import SwiftUI
 /// (`design/maquettes/index.html`). Les tailles sont celles du petit widget ; les faces les
 /// multiplient par un facteur d'échelle.
 enum StyleBook {
+    /// Styles plein cadre (troisième planche).
+    enum Manifeste {
+        static let fill = TypeSpec(face: .archivo, weight: 900, width: 62, uppercase: true)
+        static let number = TypeSpec(face: .archivo, weight: 900, width: 62, features: ["tnum", "lnum"], trackingEm: -0.02)
+        static let unit = TypeSpec(face: .archivo, weight: 700, width: 75, features: ["tnum"], trackingEm: 0.1, uppercase: true)
+        static let timer = TypeSpec(face: .archivo, weight: 700, width: 75, features: ["tnum", "lnum"], trackingEm: 0.02)
+    }
+
+    enum Contour {
+        static let fill = TypeSpec(face: .unbounded, weight: 900, lowercase: true)
+        static let number = TypeSpec(face: .unbounded, weight: 900, features: ["tnum"], trackingEm: -0.05)
+        static let timer = TypeSpec(face: .unbounded, weight: 400, features: ["tnum"], trackingEm: -0.01)
+    }
+
+    enum Defonce {
+        static let fill = TypeSpec(face: .bebas, uppercase: true)
+        static let number = TypeSpec(face: .bebas)
+        static let timer = TypeSpec(face: .bebas, trackingEm: 0.04)
+    }
+
+    enum Debord {
+        static let number = TypeSpec(face: .interTight, weight: 800, features: ["tnum"], trackingEm: -0.07)
+        static let motto = TypeSpec(face: .interTight, weight: 600, features: ["tnum"], trackingEm: 0.18, uppercase: true)
+        static let timer = TypeSpec(face: .interTight, weight: 500, features: ["tnum"])
+    }
+
+    enum MotAMot {
+        static let fill = TypeSpec(face: .archivo, weight: 850, width: 62, uppercase: true)
+        static let top = TypeSpec(face: .archivo, weight: 700, width: 75, features: ["tnum", "lnum"], trackingEm: 0.12, uppercase: true)
+    }
+
     enum Affiche {
         static let motto = TypeSpec(face: .archivo, weight: 600, width: 100, features: ["tnum"], trackingEm: 0.32, uppercase: true)
         static let number = TypeSpec(face: .archivo, weight: 850, width: 62, features: ["tnum", "lnum"], trackingEm: -0.02)
@@ -77,6 +108,8 @@ struct FaceColors {
     var ink: Color
     var accent: Color
     var accentOn: Bool
+    /// Ton sur ton : le fond légèrement tiré vers le texte (styles plein cadre).
+    var texture: Color = .primary.opacity(0.22)
 
     /// La devise : plus discrète que le nombre, ou dans l'accent s'il est activé.
     var motto: Color { accentOn ? accent : ink.opacity(0.72) }
@@ -118,7 +151,8 @@ extension FaceColors {
         self.init(background: Color(hex: UInt32(colors.background)),
                   ink: Color(hex: UInt32(colors.ink)),
                   accent: Color(hex: UInt32(colors.accent)),
-                  accentOn: accentOn)
+                  accentOn: accentOn,
+                  texture: Color(hex: UInt32(colors.texture)))
     }
 }
 
@@ -137,6 +171,11 @@ extension Color {
 extension StyleID {
     var displayName: String {
         switch self {
+        case .manifeste: "Manifeste"
+        case .contour: "Contour"
+        case .defonce: "Défonce"
+        case .debord: "Débord"
+        case .motamot: "Mot à mot"
         case .affiche: "Affiche"
         case .signal: "Signalétique"
         case .large: "Large"

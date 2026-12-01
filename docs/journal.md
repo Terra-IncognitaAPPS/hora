@@ -5,6 +5,13 @@ Statut : **décidé**, **proposé** (en attente de validation) ou **abandonné**
 
 ---
 
+## 2026-12-01 : cinq styles plein cadre dans l'app
+
+- **Décidé** (choix de l'utilisateur) : Manifeste, Contour, Défonce, Débord et Mot à mot entrent dans l'app ; Litanie est écartée. Ils viennent en tête de la liste des styles.
+- **Réalisation** : chaque ligne est mesurée avec Core Text ; avec Archivo, la chasse (62 à 125 %) varie pour toucher les deux bords (`FillLines`, avec cache). Contour : huit copies décalées tracent le trait. Défonce : deux couches (encre, puis couleur de fond masquée par la devise), sans mode de fusion, donc exact avec toutes les palettes. Débord : le nombre déborde des marges du widget (`widgetContentMargins`).
+- **Règle** : dans ces styles, l'accent colore le compte (et non la devise). La couleur ton sur ton dérive de la palette (fond tiré de 16 % vers le texte).
+- **Nouveau dans le cœur** : `TextLayout` (lignes d'une devise, nombres en toutes lettres en français et en anglais), testé.
+
 ## 2026-12-01 : troisième planche, la typographie plein cadre
 
 - **Demande** : une devise qui remplit tout le widget (EVERY / SECOND / COUNTS), le compte par-dessus dans une couleur qui se détache ; et d'autres pistes ambitieuses.

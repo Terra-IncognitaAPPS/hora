@@ -106,6 +106,16 @@ struct CountdownFace: View {
     private func styled(layout: FaceLayout, s: CGFloat) -> some View {
         let ctx = FaceContext(content: content, colors: colors, s: s)
         switch (content.style, layout) {
+        case (.manifeste, .square): ManifesteFace.Square(ctx: ctx)
+        case (.manifeste, .wide): ManifesteFace.Wide(ctx: ctx)
+        case (.contour, .square): ContourFace.Square(ctx: ctx)
+        case (.contour, .wide): ContourFace.Wide(ctx: ctx)
+        case (.defonce, .square): DefonceFace.Square(ctx: ctx)
+        case (.defonce, .wide): DefonceFace.Wide(ctx: ctx)
+        case (.debord, .square): DebordFace.Square(ctx: ctx)
+        case (.debord, .wide): DebordFace.Wide(ctx: ctx)
+        case (.motamot, .square): MotAMotFace.Square(ctx: ctx)
+        case (.motamot, .wide): MotAMotFace.Wide(ctx: ctx)
         case (.affiche, .square): AfficheFace.Square(ctx: ctx)
         case (.affiche, .wide): AfficheFace.Wide(ctx: ctx)
         case (.signal, .square): SignalFace.Square(ctx: ctx)
@@ -129,6 +139,7 @@ struct CountdownFace: View {
         let ctx = FaceContext(content: content, colors: colors, s: 1)
         return Group {
             switch content.style {
+            case .manifeste, .contour, .defonce, .debord, .motamot: FillRectangular(ctx: ctx)
             case .affiche: AfficheFace.Rectangular(ctx: ctx)
             case .signal: SignalFace.Rectangular(ctx: ctx)
             case .large: LargeFace.Rectangular(ctx: ctx)
@@ -144,6 +155,10 @@ struct CountdownFace: View {
     private var accessoryCircular: some View {
         let ctx = FaceContext(content: content, colors: colors, s: 1)
         let (numberSpec, unitSpec, numberSize, unitSize): (TypeSpec, TypeSpec, CGFloat, CGFloat) = switch content.style {
+        case .manifeste, .motamot: (StyleBook.Manifeste.number, StyleBook.Manifeste.unit, 38, 8)
+        case .contour: (StyleBook.Contour.number, StyleBook.Large.unit, 24, 8)
+        case .defonce: (StyleBook.Defonce.number, StyleBook.Signal.unit, 36, 10)
+        case .debord: (StyleBook.Debord.number, StyleBook.Grotesque.unit, 28, 9)
         case .affiche: (StyleBook.Affiche.number, StyleBook.Affiche.unit, 38, 8)
         case .signal: (StyleBook.Signal.number, StyleBook.Signal.unit, 36, 10)
         case .large: (StyleBook.Large.number, StyleBook.Large.unit, 24, 8)
@@ -280,8 +295,10 @@ struct ProofFrame: View {
             default:
                 CountdownFace(content: content, family: family, colors: colors)
                     .padding(16)
+                    .environment(\.faceOuterMargins, EdgeInsets(top: 16, leading: 16, bottom: 16, trailing: 16))
                     .frame(width: size.width, height: size.height)
                     .background(colors.background, in: RoundedRectangle(cornerRadius: 22, style: .continuous))
+                    .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
             }
         }
         .scaleEffect(scale)

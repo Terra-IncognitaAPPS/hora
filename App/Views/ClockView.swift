@@ -19,7 +19,9 @@ struct ClockFace: View {
                 CountdownFace(content: FaceContentBuilder.make(snapshot, at: timeline.date, rendering: .app),
                               family: .fill, colors: colors)
                     .padding(margin)
+                    .environment(\.faceOuterMargins, EdgeInsets(top: margin, leading: margin, bottom: margin, trailing: margin))
                     .frame(width: geo.size.width, height: geo.size.height)
+                    .clipped()
             }
         }
         .background(colors.background)

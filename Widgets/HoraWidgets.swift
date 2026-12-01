@@ -98,6 +98,7 @@ struct CountdownWidgetView: View {
     @Environment(\.widgetFamily) private var family
     @Environment(\.widgetRenderingMode) private var renderingMode
     @Environment(\.colorScheme) private var colorScheme
+    @Environment(\.widgetContentMargins) private var contentMargins
 
     var body: some View {
         if let snapshot = entry.snapshot {
@@ -108,6 +109,7 @@ struct CountdownWidgetView: View {
                 ? StylePalette.colors(for: snapshot, style: style, tone: tone, paletteID: entry.paletteID, scheme: colorScheme)
                 : FaceColors.systemTinted
             CountdownFace(content: content, family: FaceFamily(family), colors: colors, inWidget: true)
+                .environment(\.faceOuterMargins, contentMargins)
                 .containerBackground(colors.background, for: .widget)
                 .widgetURL(URL(string: "hora://clock/\(snapshot.id.uuidString)"))
         } else {

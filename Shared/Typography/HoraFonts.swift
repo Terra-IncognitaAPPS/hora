@@ -89,6 +89,11 @@ enum HoraFonts {
     /// Les chiffres elzéviriens (`onum`) et les petites capitales (`smcp`) ne s'obtiennent pas
     /// avec les modificateurs SwiftUI : ils passent par le descripteur de police.
     static func font(_ spec: TypeSpec, size: CGFloat) -> Font {
+        Font(ctFont(spec, size: size))
+    }
+
+    /// La police Core Text d'une spécification, pour l'affichage ou la mesure.
+    static func ctFont(_ spec: TypeSpec, size: CGFloat) -> CTFont {
         registerAll()
         var attributes: [String: Any] = [
             kCTFontNameAttribute as String: spec.face.rawValue,
@@ -115,7 +120,17 @@ enum HoraFonts {
             }
         }
         let descriptor = CTFontDescriptorCreateWithAttributes(attributes as CFDictionary)
-        return Font(CTFontCreateWithFontDescriptor(descriptor, size, nil))
+        return CTFontCreateWithFontDescriptor(descriptor, size, nil)
+    }
+
+    /// Largeur typographique d'un texte composé dans une spécification, approche comprise.
+    static func width(_ text: String, _ spec: TypeSpec, size: CGFloat) -> CGFloat {
+        let attributes: [NSAttributedString.Key: Any] = [
+            NSAttributedString.Key(kCTFontAttributeName as String): ctFont(spec, size: size),
+            NSAttributedString.Key(kCTKernAttributeName as String): spec.tracking(size),
+        ]
+        let line = CTLineCreateWithAttributedString(NSAttributedString(string: spec.cased(text), attributes: attributes))
+        return CGFloat(CTLineGetTypographicBounds(line, nil, nil, nil))
     }
 
     /// Identifiant numérique d'un axe variable à partir de son étiquette (« wght » → 0x77676874).

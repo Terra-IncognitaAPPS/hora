@@ -12,6 +12,16 @@ public struct PaletteColors: Hashable, Sendable {
         self.accent = accent
     }
 
+    /// La couleur « ton sur ton » des styles plein cadre : le fond, légèrement tiré vers le texte.
+    public var texture: Int { PaletteColors.mix(background, ink, 0.16) }
+
+    /// Mélange linéaire de deux couleurs 0xRRGGBB (t = 0 : a, t = 1 : b).
+    public static func mix(_ a: Int, _ b: Int, _ t: Double) -> Int {
+        func c(_ v: Int, _ shift: Int) -> Double { Double((v >> shift) & 0xFF) }
+        func m(_ shift: Int) -> Int { Int((c(a, shift) + (c(b, shift) - c(a, shift)) * t).rounded()) }
+        return (m(16) << 16) | (m(8) << 8) | m(0)
+    }
+
     public init(_ custom: CustomColors) {
         self.init(custom.background, custom.ink, custom.accent)
     }
@@ -70,6 +80,11 @@ public enum PaletteLibrary {
 
     public static func defaultID(for style: StyleID) -> String {
         switch style {
+        case .manifeste: "vermillon"
+        case .contour: "sauge"
+        case .defonce: "signal"
+        case .debord: "lagune"
+        case .motamot: "craie"
         case .affiche: "vermillon"
         case .signal: "signal"
         case .large: "sauge"

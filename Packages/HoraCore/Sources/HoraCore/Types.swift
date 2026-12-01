@@ -22,6 +22,11 @@ public enum Precision: String, Codable, CaseIterable, Sendable, Identifiable {
 
 /// Les styles typographiques.
 public enum StyleID: String, Codable, CaseIterable, Sendable, Identifiable {
+    case manifeste
+    case contour
+    case defonce
+    case debord
+    case motamot
     case affiche
     case signal
     case large
@@ -31,6 +36,14 @@ public enum StyleID: String, Codable, CaseIterable, Sendable, Identifiable {
     case editorial
 
     public var id: String { rawValue }
+
+    /// Styles « plein cadre » : la devise (ou le compte en lettres) remplit tout le widget.
+    public var fillsFrame: Bool {
+        switch self {
+        case .manifeste, .contour, .defonce, .motamot: true
+        default: false
+        }
+    }
 }
 
 /// Ton : clair, sombre ou celui du système.
