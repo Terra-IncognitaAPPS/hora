@@ -5,6 +5,12 @@ Statut : **décidé**, **proposé** (en attente de validation) ou **abandonné**
 
 ---
 
+## 2026-12-01 : le widget n'apparaît pas dans la galerie
+
+- **Constat** : sur l'iPhone, Hora est absent de la liste des widgets.
+- **Corrigé** : l'enregistrement des polices s'arrêtait net (`assertionFailure`) si un fichier manquait dans l'extension. En version de développement, un plantage de l'extension la retire de la galerie. Remplacé par un message dans le journal système ; Core Text prend alors une police de secours.
+- **Ajouté** : un schéma Xcode `HoraWidgets` qui lance le widget directement, pour voir les erreurs de l'extension.
+
 ## 2026-12-01 : vagues 1 à 3 écrites
 
 - **Décidé** : le widget ne lit plus le magasin SwiftData. L'app publie un instantané JSON de tous les compteurs dans le conteneur du groupe d'app (`SnapshotStore`) ; le widget, Siri et la configuration des widgets lisent ce fichier. C'est plus simple et plus sûr que d'ouvrir le même magasin dans deux processus. Le widget ne synchronise toujours pas.

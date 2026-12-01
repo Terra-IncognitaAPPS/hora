@@ -116,3 +116,19 @@ schemes:
       config: Debug
     test:
       config: Debug
+
+  # Lance le widget directement sur l'iPhone, avec les journaux de l'extension dans Xcode.
+  HoraWidgets:
+    build:
+      targets:
+        Hora: all
+        HoraWidgets: all
+    run:
+      config: Debug
+      executable: HoraWidgets
+      askForAppToLaunch: true
+      debugEnabled: true
+      environmentVariables:
+        _XCWidgetKind: HoraCountdown
+        _XCWidgetDefaultView: timeline
+        _XCWidgetFamily: small

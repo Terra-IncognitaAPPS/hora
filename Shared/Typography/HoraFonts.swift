@@ -1,4 +1,5 @@
 import CoreText
+import os
 import SwiftUI
 
 /// Les fichiers de polices embarqués (SIL OFL), dans `Resources/Fonts`.
@@ -49,6 +50,7 @@ struct TypeSpec {
 }
 
 enum HoraFonts {
+    private static let logger = Logger(subsystem: "io.terra-incognita.hora", category: "fonts")
     private static let lock = NSLock()
     nonisolated(unsafe) private static var registered = false
 
@@ -59,7 +61,9 @@ enum HoraFonts {
         registered = true
         for face in HoraTypeface.allCases {
             guard let url = bundle.url(forResource: face.fileName, withExtension: "ttf") else {
-                assertionFailure("Police manquante dans le paquet : \(face.fileName).ttf")
+                // Jamais de plantage : en version de développement, un plantage de l'extension
+                // la retire de la galerie de widgets. Sans le fichier, Core Text prend une police de secours.
+                logger.error("Police manquante dans le paquet : \(face.fileName, privacy: .public).ttf")
                 continue
             }
             CTFontManagerRegisterFontsForURL(url as CFURL, .process, nil)
