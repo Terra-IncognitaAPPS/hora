@@ -76,14 +76,6 @@ struct CountdownProvider: AppIntentTimelineProvider {
         return Timeline(entries: entries, policy: arrives ? .never : .atEnd)
     }
 
-    func recommendations() -> [AppIntentRecommendation<ConfigureCountdownIntent>] {
-        // Configurations toutes prêtes, là où le système en propose (sans passer par l'appui long).
-        SnapshotStore.shared.load().prefix(8).map { snapshot in
-            AppIntentRecommendation(intent: ConfigureCountdownIntent(countdown: CountdownEntity(snapshot)),
-                                    description: "\(snapshot.motto.isEmpty ? "Compteur" : snapshot.motto)")
-        }
-    }
-
     private func resolve(_ configuration: ConfigureCountdownIntent) -> CountdownSnapshot? {
         let store = SnapshotStore.shared
         if let id = configuration.countdown?.id {

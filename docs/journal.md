@@ -10,6 +10,7 @@ Statut : **décidé**, **proposé** (en attente de validation) ou **abandonné**
 - **Constat** : sur l'iPhone, Hora est absent de la liste des widgets.
 - **Corrigé** : l'enregistrement des polices s'arrêtait net (`assertionFailure`) si un fichier manquait dans l'extension. En version de développement, un plantage de l'extension la retire de la galerie. Remplacé par un message dans le journal système ; Core Text prend alors une police de secours.
 - **Ajouté** : un schéma Xcode `HoraWidgets` qui lance le widget directement, pour voir les erreurs de l'extension.
+- **Corrigé** : plantage « Formatted text for `AppIntentRecommendation` is not supported ». Les propositions de configuration (`recommendations()`) construisaient leur libellé par interpolation. Elles ne servent que sur l'Apple Watch : supprimées.
 
 ## 2026-12-01 : vagues 1 à 3 écrites
 
