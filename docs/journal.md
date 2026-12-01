@@ -5,6 +5,11 @@ Statut : **décidé**, **proposé** (en attente de validation) ou **abandonné**
 
 ---
 
+## 2026-12-01 : icône retenue, Deux-points
+
+- **Décidé** (choix de l'utilisateur) : l'icône est le « : » d'Archivo (900, chasse 62 %), crème sur vermillon ; sombre : vermillon clair sur quasi-noir ; teintée : blanc sur noir.
+- **Réalisé** : catalogue `Resources/Assets.xcassets/AppIcon.appiconset` (iPhone 1024 en trois apparences, Mac de 16 à 1024), généré depuis le contour vectoriel du glyphe. Sources SVG et marche à suivre pour Icon Composer dans `design/icone/`.
+
 ## 2026-12-01 : pistes d'icônes
 
 - **Proposé** (`design/maquettes/icones.html`) : huit pistes typographiques, chacune avec ses quatre apparences iOS 26 / macOS 26 (claire, sombre, teintée, transparente) et à taille réelle : Deux-points, H didone, Manifeste, J−, Débord, Contour, Défonce, Italique.
