@@ -40,7 +40,7 @@ Brief complet : [docs/brief.md](docs/brief.md). Historique des décisions : [doc
 - Écran verrouillé : rendu monochrome imposé. Le widget en ligne utilise la police du système. En mode toujours allumé, les secondes sont masquées : afficher les jours seuls.
 - Le widget ne synchronise pas : il lit le magasin du groupe en lecture seule. L'app synchronise et recharge les chronologies.
 
-## Les quatre styles (proposition, en attente de validation)
+## Les quatre styles (décidé ; ajustements fins possibles)
 
 | Style | Police | Chiffres | Devise |
 |---|---|---|---|
@@ -66,9 +66,7 @@ En attente de l'utilisateur :
 - [ ] Validation de l'architecture et des points ouverts (voir ci-dessous)
 
 Points ouverts :
-- Choix des polices : EB Garamond pour l'Éditorial, « J−127 » pour Machine
-- Identifiants (bundle, groupe d'app, conteneur iCloud)
-- Synchronisation du widget Mac quand l'app Mac est fermée
+- Aucun bloquant de conception. Le reste se tranche sur appareil (voir faisabilite-widgets.md).
 
 Prochaine étape après validation : projet Xcode, paquet `HoraKit` (temps et typographie, avec tests), puis un widget de test minimal sur appareil pour lever les inconnues listées dans `docs/faisabilite-widgets.md`.
 
