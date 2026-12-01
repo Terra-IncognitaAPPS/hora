@@ -5,6 +5,12 @@ Statut : **décidé**, **proposé** (en attente de validation) ou **abandonné**
 
 ---
 
+## 2026-12-01 : deuxième planche de styles
+
+- **Proposé** : huit nouveaux styles, plus francs, dans `design/maquettes/propositions-2.html` : Affiche (Archivo extra-condensé, vermillon), Signalétique (Bebas Neue, jaune de signalisation), Nocturne (Jost hairline, bleu nuit), Phosphore (VT323, ambre), Lapidaire (Cinzel, jours en chiffres romains), En toutes lettres (Cormorant Garamond italique, jours et heures en mots, sans secondes), Large (Unbounded, sauge), Gazette (Old Standard, une de journal).
+- **Vérifié** : chaque police qui porte le minuteur a des chiffres tabulaires (tnum ou chasse fixe d'origine). Écartées faute de chiffres tabulaires : Anton, Big Shoulders (et Stencil), Oswald, DM Serif Display, Libre Caslon Display, Josefin Sans, Silkscreen, Six Caps, Pinyon Script, Fraunces.
+- **Assouplissement proposé** : les fonds de couleur pleine (vermillon, jaune, aubergine, sauge) restent des fonds unis, mais vont au-delà de « pas de couleurs criardes » pour deux d'entre eux. À valider.
+
 ## 2026-12-01 : le widget n'apparaît pas dans la galerie
 
 - **Constat** : sur l'iPhone, Hora est absent de la liste des widgets.
