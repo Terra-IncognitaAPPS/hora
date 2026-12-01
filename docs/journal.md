@@ -5,6 +5,13 @@ Statut : **décidé**, **proposé** (en attente de validation) ou **abandonné**
 
 ---
 
+## 2026-12-01 : troisième planche, la typographie plein cadre
+
+- **Demande** : une devise qui remplit tout le widget (EVERY / SECOND / COUNTS), le compte par-dessus dans une couleur qui se détache ; et d'autres pistes ambitieuses.
+- **Proposé** (`design/maquettes/propositions-3.html`) : Manifeste (devise ton sur ton, Archivo dont la chasse varie par ligne pour toucher les deux bords), Contour (lettres évidées), Défonce (nombre en mode de fusion « différence »), Litanie (devise répétée en texture), Débord (nombre plus large que le widget, coupé par le bas), Mot à mot (le nombre de jours écrit en lettres, plein cadre).
+- **Exception assumée, à la demande de l'utilisateur** : dans ces pistes, la devise n'est plus discrète et il y a deux couleurs de texte. Débord renonce aux marges.
+- **Faisabilité** : le remplissage ligne à ligne demande de mesurer chaque mot (Core Text) pour choisir la chasse d'Archivo ; le contour se simule par superposition ; la fusion « différence » est à vérifier sur appareil avec le minuteur qui défile.
+
 ## 2026-12-01 : trois nouveaux styles et couleurs au choix
 
 - **Décidé** (choix de l'utilisateur) : Affiche, Signalétique et Large rejoignent les quatre premiers styles, qui restent disponibles. Les nouveaux viennent en tête de liste.

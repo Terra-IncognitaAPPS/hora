@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hora, troisième planche</title>
+<style>
+@font-face{font-family:"Archivo";src:url(fonts/Archivo.ttf) format("truetype");font-weight:100 900;font-stretch:62% 125%}
+@font-face{font-family:"Bebas Neue";src:url(fonts/BebasNeue-Regular.ttf) format("truetype")}
+@font-face{font-family:"Unbounded";src:url(fonts/Unbounded.ttf) format("truetype");font-weight:200 900}
+@font-face{font-family:"Old Standard";src:url(fonts/OldStandard-Regular.ttf) format("truetype");font-weight:400}
+@font-face{font-family:"Old Standard";src:url(fonts/OldStandard-Bold.ttf) format("truetype");font-weight:700}
+@font-face{font-family:"Old Standard";src:url(fonts/OldStandard-Italic.ttf) format("truetype");font-style:italic}
+@font-face{font-family:"Inter Tight";src:url(fonts/InterTight.ttf) format("truetype");font-weight:100 900}
+@font-face{font-family:"Bodoni Moda";src:url(fonts/BodoniModa.ttf) format("truetype");font-weight:400 900}
+
+:root{--page:#DCDBD7;--ink:#1c1c1b;--mute:#6b6a66;--rule:#c4c3be;color-scheme:light;
+  --sys:-apple-system,"SF Pro Text",system-ui,"Helvetica Neue",sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--page);color:var(--ink);font:14px/1.5 "Inter Tight",var(--sys);padding-block:40px 80px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+header.top{display:flex;flex-wrap:wrap;gap:24px 48px;align-items:flex-end;justify-content:space-between;border-bottom:1px solid var(--rule);padding-bottom:24px}
+header.top h1{font:400 44px/1 "Bodoni Moda";letter-spacing:-.01em}
+header.top p{color:var(--mute);max-width:600px;margin-top:8px}
+.controls{display:flex;flex-wrap:wrap;gap:14px 22px}
+.ctl{display:flex;flex-direction:column;gap:5px}
+.ctl span{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.seg{display:inline-flex;border:1px solid #b9b8b2;border-radius:7px;overflow:hidden}
+.seg button{all:unset;cursor:pointer;padding:5px 11px;font-size:12px}
+.seg button:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
+.seg button+button{border-left:1px solid #b9b8b2}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--page)}
+nav.toc{display:flex;gap:18px;flex-wrap:wrap;padding:14px 0 0;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+nav.toc a{color:var(--mute);text-decoration:none}
+.notice{margin:28px 0 0;padding:14px 16px;border-left:2px solid var(--ink);background:#e6e5e1;font-size:13px;color:#3a3936;max-width:900px}
+.notice p+p{margin-top:6px}
+section.style{padding:64px 0 24px;border-bottom:1px solid var(--rule)}
+section.style>h2{font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:600}
+section.style>h2 small{font-weight:400;color:var(--mute);letter-spacing:.1em;margin-left:10px}
+section.style>.lede{font-size:26px;line-height:1.2;margin:6px 0 4px;max-width:900px}
+section.style>.fonts{color:var(--mute);font-size:13px;max-width:900px}
+.board{display:flex;flex-wrap:wrap;gap:28px 40px;margin-top:32px;align-items:flex-start}
+.row{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start}
+.label{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin-bottom:10px}
+.notes{margin-top:28px;columns:2 340px;column-gap:40px;font-size:13px;color:#3a3936}
+.notes li{margin:0 0 6px 16px;break-inside:avoid}
+.notes code{font:12px ui-monospace,monospace}
+body.zoom .board{zoom:1.5}
+
+/* Widgets */
+.w{position:relative;overflow:hidden;background:var(--bg);color:var(--fg);border-radius:22px;isolation:isolate;
+   box-shadow:0 1px 1px rgba(0,0,0,.06),0 10px 30px -10px rgba(0,0,0,.25)}
+.small{width:170px;height:170px}.medium{width:364px;height:170px}.large{width:364px;height:382px}
+.in{position:absolute;inset:16px}
+.fill{position:absolute;inset:16px;display:flex;flex-direction:column;justify-content:space-between}
+.fill>div{white-space:nowrap;line-height:.8;width:max-content}
+.over{position:absolute;inset:16px;display:flex;flex-direction:column}
+.nw{white-space:nowrap}
+.lock{width:330px;height:150px;border-radius:24px;position:relative;overflow:hidden;color:#fff;
+  background:radial-gradient(120% 90% at 20% 10%,#4a5560 0,#1d2228 55%,#0d0f12 100%)}
+.lock .slots{position:absolute;left:0;right:0;top:38px;display:flex;justify-content:center;gap:12px}
+.lock .inline{position:absolute;top:12px;left:0;right:0;text-align:center;font:600 14px/20px var(--sys);color:rgba(255,255,255,.92)}
+.rect{width:172px;height:76px;position:relative;overflow:hidden}
+.circ{width:76px;height:76px;border-radius:50%;background:rgba(255,255,255,.16);position:relative;overflow:hidden}
+.rect .fill{inset:2px}.circ .fill{inset:14px 12px}
+.tnum{font-variant-numeric:tabular-nums}
+body:not(.final) .done{display:none!important}
+body.final .live{display:none!important}
+
+/* ═════ 1. MANIFESTE ═════ */
+.s-man .t1{--bg:#C4361A;--motto:#DB5A3B;--fg:#F6EEE3}
+.s-man .t2{--bg:#121212;--motto:#2A2A2A;--fg:#F0B323}
+.s-man .fill{font-family:"Archivo";font-stretch:62%;font-weight:900;text-transform:uppercase;color:var(--motto)}
+.s-man .over{font-family:"Archivo";font-feature-settings:"tnum";color:var(--fg);justify-content:flex-end}
+.s-man .num{font-stretch:62%;font-weight:900;line-height:.78;letter-spacing:-.02em}
+.s-man .tim{font-stretch:75%;font-weight:700;letter-spacing:.02em}
+.s-man .lab{font-stretch:75%;font-weight:700;text-transform:uppercase;letter-spacing:.1em}
+.s-man .lock .fill{color:rgba(255,255,255,.22)}
+
+/* ═════ 2. CONTOUR ═════ */
+.s-con .t1{--bg:#C9D4BC;--motto:#17211A;--fg:#17211A}
+.s-con .t2{--bg:#2340B8;--motto:#F2EFE6;--fg:#F0B323}
+.s-con .fill{font-family:"Unbounded";font-weight:900;text-transform:lowercase;color:transparent;-webkit-text-stroke:.8px var(--motto)}
+.s-con .over{font-family:"Unbounded";font-feature-settings:"tnum";color:var(--fg);justify-content:center;align-items:center;text-align:center}
+.s-con .num{font-weight:900;line-height:.85;letter-spacing:-.05em}
+.s-con .tim{font-weight:400;letter-spacing:-.01em}
+.s-con .lock .fill{-webkit-text-stroke-color:rgba(255,255,255,.55)}
+
+/* ═════ 3. DÉFONCE ═════ */
+.s-def .t1{--bg:#F0B323;--motto:#141414}
+.s-def .t2{--bg:#FFFFFF;--motto:#000000}
+.s-def .fill{font-family:"Bebas Neue";color:var(--motto)}
+.s-def .over{font-family:"Bebas Neue";color:var(--bg);mix-blend-mode:difference;justify-content:center;align-items:center;text-align:center}
+.s-def .num{line-height:.8}
+.s-def .tim{letter-spacing:.04em}
+.s-def .ko{color:var(--bg);text-shadow:0 0 0 var(--bg)}
+
+
+/* ═════ 4. LITANIE ═════ */
+.s-lit .t1{--bg:#ECE6D8;--fg:#161412;--tex:rgba(22,20,18,.16)}
+.s-lit .t2{--bg:#2C1421;--fg:#EEDFCC;--tex:rgba(238,223,204,.14)}
+.s-lit .tex{position:absolute;inset:0;padding:10px 8px;font-family:"Old Standard";font-style:italic;color:var(--tex);line-height:1.12;text-align:justify;overflow:hidden;hyphens:none;word-spacing:.1em}
+.s-lit .over{font-family:"Old Standard";font-feature-settings:"tnum";color:var(--fg);justify-content:center;align-items:center;text-align:center}
+.s-lit .plate{background:var(--bg);padding:2px 10px 6px;box-shadow:0 0 0 6px var(--bg)}
+.s-lit .num{font-weight:700;line-height:.9}
+.s-lit .lab{font-style:italic}
+
+/* ═════ 5. DÉBORD ═════ */
+.s-deb .t1{--bg:#D7E8E2;--fg:#0F3B39}
+.s-deb .t2{--bg:#EBC9C4;--fg:#2A1B1F}
+.s-deb .huge{position:absolute;font-family:"Inter Tight";font-weight:800;font-feature-settings:"tnum";color:var(--fg);letter-spacing:-.07em;line-height:.72;white-space:nowrap}
+.s-deb .top{position:absolute;left:16px;right:16px;top:16px;display:flex;justify-content:space-between;font-family:"Inter Tight";color:var(--fg);font-feature-settings:"tnum"}
+.s-deb .m{font-weight:600;text-transform:uppercase;letter-spacing:.18em}
+.s-deb .tim{font-weight:500}
+
+/* ═════ 6. MOT À MOT ═════ */
+.s-mot .t1{--bg:#141414;--fg:#F6EEE3;--acc:#E9502E}
+.s-mot .t2{--bg:#F6EEE3;--fg:#141414;--acc:#C4361A}
+.s-mot .fill{font-family:"Archivo";font-stretch:62%;font-weight:850;text-transform:uppercase;color:var(--fg);top:30px}
+.s-mot .top{position:absolute;left:16px;right:16px;top:14px;display:flex;justify-content:space-between;font-family:"Archivo";font-stretch:75%;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--acc);font-feature-settings:"tnum"}
+.s-mot .lock .top{color:#fff;top:2px;left:2px;right:2px}
+.s-mot .lock .fill{color:#fff}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <h1>Hora, troisième planche</h1>
+      <p>Six pistes où la typographie occupe tout le widget. La devise devient l'image ; le compte se pose dessus, dans une couleur qui le détache. Échelle réelle, avec le grand widget en plus.</p>
+    </div>
+    <div class="controls">
+      <div class="ctl"><span>Devise</span><div class="seg" data-ctl="motto"><button data-v="Every Second Counts" aria-pressed="true">Every Second Counts</button><button data-v="Amsterdam" aria-pressed="false">Amsterdam</button><button data-v="Avant la sortie du livre" aria-pressed="false">Longue</button></div></div>
+      <div class="ctl"><span>État</span><div class="seg" data-ctl="state"><button data-v="live" aria-pressed="true">En cours</button><button data-v="final" aria-pressed="false">Arrivé</button></div></div>
+      <div class="ctl"><span>Échelle</span><div class="seg" data-ctl="zoom"><button data-v="1" aria-pressed="true">1×</button><button data-v="2" aria-pressed="false">Loupe</button></div></div>
+    </div>
+  </header>
+  <nav class="toc" id="toc"></nav>
+  <div class="notice">
+    <p><b>Ces pistes changent deux règles du brief, à ta demande</b> : la devise n'est plus discrète, elle remplit le widget ; et il y a deux couleurs de texte (la devise et le compte). Le fond reste uni, et rien n'est décoratif : tout ce qui s'affiche est du texte.</p>
+    <p><b>Faisabilité</b> : remplir une ligne à pleine largeur se fait dans SwiftUI en donnant au texte une très grande taille et en le laissant se réduire jusqu'à tenir (<code>minimumScaleFactor</code>), mot par mot. Essaie les boutons « Devise » : chaque mot s'ajuste.</p>
+  </div>
+  <div id="styles"></div>
+</div>
+
+<script>
+const U=['zéro','un','deux','trois','quatre','cinq','six','sept','huit','neuf','dix','onze','douze','treize','quatorze','quinze','seize','dix-sept','dix-huit','dix-neuf'];
+const D={2:'vingt',3:'trente',4:'quarante',5:'cinquante',6:'soixante'};
+function u100(n){ if(n<20) return U[n]; const t=Math.floor(n/10),u=n%10;
+  if(t<7) return u===0?D[t]:u===1?D[t]+' et un':D[t]+'-'+U[u];
+  if(t===7) return u===1?'soixante et onze':'soixante-'+U[10+u];
+  if(t===8) return u===0?'quatre-vingts':'quatre-vingt-'+U[u];
+  return 'quatre-vingt-'+U[10+u]; }
+function u1000(n){ const h=Math.floor(n/100),r=n%100; if(!h) return u100(r);
+  const hs=h===1?'cent':U[h]+' cent'; return r===0?(h>1?hs+'s':hs):hs+' '+u100(r); }
+function enLettres(n){ if(n<1000) return u1000(n); const m=Math.floor(n/1000),r=n%1000;
+  const ms=m===1?'mille':u1000(m).replace(/cents$/,'cent')+' mille'; return r?ms+' '+u1000(r):ms; }
+
+let MOTTO='Every Second Counts';
+const TARGET=new Date(Date.now()+((127*24+4)*3600+12*60+57.6)*1000);
+const pad=n=>String(n).padStart(2,'0');
+function P(){ let s=Math.max(0,Math.floor((TARGET-Date.now())/1000)); const d=Math.floor(s/86400); s-=d*86400;
+  const h=Math.floor(s/3600); s-=h*3600; const m=Math.floor(s/60); return {d,h,m,s:s-m*60}; }
+const tm=p=>`${p.h}:${pad(p.m)}:${pad(p.s)}`;
+const jours=d=>d>1?'jours':'jour';
+const MOIS=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
+const T=TARGET, dateLong=`${T.getDate()} ${MOIS[T.getMonth()]} ${T.getFullYear()}`;
+const words=()=>MOTTO.split(/\s+/).filter(Boolean);
+/* Lignes à remplir : un mot par ligne, au plus quatre lignes (les mots courts se regroupent). */
+function lines(ws,max=4){ ws=[...ws];
+  /* Un seul mot : découpé en tranches de trois ou quatre lettres, comme sur une affiche (AMS / TER / DAM). */
+  if(ws.length===1 && ws[0].length>5 && max>2){ const w=ws[0], n=Math.min(3,Math.ceil(w.length/4)), k=Math.ceil(w.length/n); ws=[]; for(let i=0;i<w.length;i+=k) ws.push(w.slice(i,i+k)); } while(ws.length>max){ let k=0,b=1e9; for(let i=0;i<ws.length-1;i++){ const l=ws[i].length+ws[i+1].length; if(l<b){b=l;k=i;} } ws.splice(k,2,ws[k]+' '+ws[k+1]); } return ws; }
+const fill=(ws,cls='')=>`<div class="fill ${cls}" data-fit>${ws.map(w=>`<div>${w}</div>`).join('')}</div>`;
+
+const STYLES=[
+ {id:'manifeste',cls:'s-man',name:'Manifeste',tones:['Vermillon ton sur ton','Noir et jaune'],
+  lede:'Ta piste : la devise remplit tout le widget, un mot par ligne, ton sur ton. Le compte se pose dessus, en clair.',
+  fonts:'Archivo extra-condensé (chasse 62 %, graisse 900) pour la devise comme pour le nombre. La devise est à peine plus claire que le fond ; le nombre, crème ou jaune, se lit par-dessus.',
+  notes:['La devise est tenue volontairement proche du fond (contraste faible) : c’est une texture qu’on reconnaît, pas un texte qu’on lit. Le compte, lui, garde un fort contraste avec les deux.','Toutes les lignes ont la même hauteur ; c’est la chasse de chaque mot qui varie pour toucher les deux bords (axe de chasse d’Archivo, de 62 à 125 %). Un mot seul se découpe en tranches : AMS / TER / DAM.','Sur l’écran verrouillé, le système impose une seule couleur : la devise passe à 22 % d’opacité, le nombre à 100 %.'],
+  small:p=>`${fill(lines(words()))}<div class="over live"><div class="lab" style="font-size:9px">${jours(p.d)}</div><div class="num nw" style="font-size:78px">${p.d}</div><div class="tim nw" style="font-size:18px;margin-top:4px">${tm(p)}</div></div>
+     <div class="over done" style="justify-content:flex-end"><div class="num" style="font-size:44px">MAIN-<br>TENANT</div><div class="lab" style="font-size:9px;margin-top:4px">${dateLong}</div></div>`,
+  medium:p=>`${fill(lines(words(),3))}<div class="over live" style="flex-direction:row;align-items:flex-end;justify-content:space-between"><div class="num nw" style="font-size:110px">${p.d}</div><div style="text-align:right"><div class="lab" style="font-size:11px">${jours(p.d)}</div><div class="tim nw" style="font-size:34px">${tm(p)}</div></div></div>
+     <div class="over done" style="flex-direction:row;align-items:flex-end;justify-content:space-between"><div class="num" style="font-size:70px">MAINTENANT</div><div class="lab" style="font-size:10px">${dateLong}</div></div>`,
+  large:p=>`${fill(lines(words()))}<div class="over live"><div class="lab" style="font-size:13px">${jours(p.d)}</div><div class="num nw" style="font-size:190px">${p.d}</div><div class="tim nw" style="font-size:44px;margin-top:8px">${tm(p)}</div></div>
+     <div class="over done"><div class="num" style="font-size:110px">MAIN-<br>TENANT</div><div class="lab" style="font-size:12px;margin-top:8px">${dateLong}</div></div>`,
+  rect:p=>`${fill([MOTTO.toUpperCase()])}<div class="over" style="flex-direction:row;align-items:flex-end;justify-content:space-between;inset:2px"><span class="num" style="font-size:48px">${p.d}</span><span class="tim" style="font-size:22px">${tm(p)}</span></div>`},
+
+ {id:'contour',cls:'s-con',name:'Contour',tones:['Sauge','Outremer'],
+  lede:'La devise en lettres évidées, dessinées d’un seul trait, sur toute la surface. Le compte, plein, au centre.',
+  fonts:'Unbounded 900 en bas de casse, réduite à son contour (trait de 0,8 pt). Le nombre en Unbounded plein, chiffres tabulaires.',
+  notes:['Le contour laisse voir le fond à travers les lettres : le nombre plein se détache sans changer de couleur (variante Sauge), ou en jaune sur outremer.','Dans SwiftUI, le contour d’un texte n’existe pas tel quel. On l’obtient en superposant le texte en couleur de fond sur le même texte légèrement décalé dans huit directions : faisable, mais à vérifier sur appareil pour la netteté.','Le minuteur reste plein et petit, sous le nombre.'],
+  small:p=>`${fill(lines(words()))}<div class="over live"><div class="num nw" style="font-size:52px">${p.d}</div><div class="tim nw" style="font-size:12px;margin-top:4px">${tm(p)}</div></div>
+     <div class="over done"><div class="num" style="font-size:22px">main-<br>tenant.</div></div>`,
+  medium:p=>`${fill(lines(words(),3))}<div class="over live" style="flex-direction:row;gap:16px"><div class="num nw" style="font-size:84px">${p.d}</div><div class="tim nw" style="font-size:20px">${tm(p)}</div></div>
+     <div class="over done"><div class="num" style="font-size:38px">maintenant.</div></div>`,
+  large:p=>`${fill(lines(words()))}<div class="over live"><div class="num nw" style="font-size:130px">${p.d}</div><div class="tim nw" style="font-size:28px;margin-top:8px">${tm(p)}</div></div>
+     <div class="over done"><div class="num" style="font-size:52px">main-<br>tenant.</div></div>`,
+  rect:p=>`${fill([MOTTO.toLowerCase()])}<div class="over" style="inset:2px;flex-direction:row;gap:12px"><span class="num" style="font-size:38px">${p.d}</span><span class="tim" style="font-size:15px">${tm(p)}</span></div>`},
+
+ {id:'defonce',cls:'s-def',name:'Défonce',tones:['Jaune découpé','Inversion'],
+  lede:'Le compte est découpé dans la devise : il prend la couleur du fond là où il traverse les lettres, et celle de l’encre ailleurs.',
+  fonts:'Bebas Neue pour tout. Le nombre est posé en mode de fusion « différence » : il s’inverse en traversant chaque lettre. Couleur de fond là où il croise l’encre, encre ailleurs.',
+  notes:['Le mode de fusion existe dans SwiftUI (<code>blendMode(.difference)</code>). Il fonctionne avec une encre presque noire : le nombre devient exactement la couleur du fond sur les lettres. À vérifier sur appareil avec le minuteur du système, qui défile.','Sur l’écran verrouillé, le rendu monochrome du système garde l’effet en blanc et noir.','C’est la piste la plus graphique ; elle demande une devise courte (deux à quatre mots).'],
+  small:p=>`${fill(lines(words()))}<div class="over live"><div class="num nw" style="font-size:96px">${p.d}</div><div class="tim nw" style="font-size:22px">${tm(p)}</div></div>
+     <div class="over done"><div class="num" style="font-size:62px">ARRIVÉ</div></div>`,
+  medium:p=>`${fill(lines(words(),3))}<div class="over live" style="flex-direction:row;gap:18px;align-items:baseline"><div class="num nw" style="font-size:130px">${p.d}</div><div class="tim nw" style="font-size:38px">${tm(p)}</div></div>
+     <div class="over done"><div class="num" style="font-size:110px">ARRIVÉ</div></div>`,
+  large:p=>`${fill(lines(words()))}<div class="over live"><div class="num nw" style="font-size:210px">${p.d}</div><div class="tim nw" style="font-size:52px">${tm(p)}</div></div>
+     <div class="over done"><div class="num" style="font-size:120px">ARRIVÉ</div></div>`,
+  rect:p=>`${fill([MOTTO.toUpperCase()])}<div class="over" style="inset:2px;flex-direction:row;gap:10px;align-items:baseline;mix-blend-mode:difference;color:#fff"><span class="num" style="font-size:52px">${p.d}</span><span class="tim" style="font-size:22px">${tm(p)}</span></div>`},
+
+ {id:'litanie',cls:'s-lit',name:'Litanie',tones:['Papier journal','Aubergine'],
+  lede:'La devise répétée en petit, comme une prière ou une ligne de punition, jusqu’à remplir la page. Le compte s’y découpe une plaque de silence.',
+  fonts:'Old Standard italique pour la litanie, Old Standard gras pour le nombre (chiffres tabulaires d’origine). Texture à 15 % d’opacité.',
+  notes:['La répétition fait la texture : aucun motif dessiné, seulement du texte justifié.','Le nombre s’entoure d’une marge pleine couleur de fond, qui écarte la litanie autour de lui.','La plus calme des six : elle supporte bien les devises longues.'],
+  small:p=>`<div class="tex" style="font-size:10px">${(MOTTO+' · ').repeat(30)}</div><div class="over live"><div class="plate"><div class="num nw" style="font-size:54px">${p.d}</div><div class="lab" style="font-size:12px">${jours(p.d)}</div><div class="tim nw" style="font-size:12px;margin-top:2px">${tm(p)}</div></div></div>
+     <div class="over done"><div class="plate"><div class="lab" style="font-size:20px">c’est arrivé</div><div style="font-size:10px">${dateLong}</div></div></div>`,
+  medium:p=>`<div class="tex" style="font-size:11px">${(MOTTO+' · ').repeat(50)}</div><div class="over live"><div class="plate" style="display:flex;gap:14px;align-items:baseline"><div class="num nw" style="font-size:72px">${p.d}</div><div><div class="lab" style="font-size:16px">${jours(p.d)}</div><div class="tim nw" style="font-size:16px">${tm(p)}</div></div></div></div>
+     <div class="over done"><div class="plate"><div class="lab" style="font-size:30px">c’est arrivé</div><div style="font-size:11px">${dateLong}</div></div></div>`,
+  large:p=>`<div class="tex" style="font-size:13px">${(MOTTO+' · ').repeat(110)}</div><div class="over live"><div class="plate"><div class="num nw" style="font-size:120px">${p.d}</div><div class="lab" style="font-size:22px">${jours(p.d)}</div><div class="tim nw" style="font-size:22px;margin-top:4px">${tm(p)}</div></div></div>
+     <div class="over done"><div class="plate"><div class="lab" style="font-size:40px">c’est arrivé</div><div style="font-size:14px">${dateLong}</div></div></div>`,
+  rect:p=>`<div class="tex" style="font-size:8px;color:rgba(255,255,255,.3);padding:2px">${(MOTTO+' · ').repeat(14)}</div><div class="over" style="inset:2px;color:#fff"><div class="plate" style="background:none;box-shadow:none;display:flex;gap:8px;align-items:baseline"><span class="num" style="font-size:38px;text-shadow:0 0 8px #000,0 0 14px #000">${p.d}</span><span class="tim" style="font-size:14px;text-shadow:0 0 8px #000">${tm(p)}</span></div></div>`},
+
+ {id:'debord',cls:'s-deb',name:'Débord',tones:['Lagune','Poudre'],
+  lede:'Le nombre est trop grand pour le widget : il déborde et se fait couper par les bords. On le reconnaît quand même.',
+  fonts:'Inter Tight 800, approche très serrée, chiffres tabulaires. Devise et minuteur en petit, en haut.',
+  notes:['La seule piste qui renonce aux marges : le nombre sort du cadre, volontairement. Le haut reste aéré pour la devise et le minuteur.','Le nombre prend toute la largeur du widget et déborde par le bas : on lit toujours tous les chiffres, seul leur pied est coupé. « 9 » devient un monolithe.','Dans SwiftUI : le nombre est posé plus grand que le widget, le widget le recadre (<code>clipped</code>).'],
+  small:p=>`<div class="huge live" data-bleed>${p.d}</div><div class="top live"><span class="m" style="font-size:7px;max-width:70px;white-space:normal;line-height:1.3">${MOTTO}</span><span class="tim" style="font-size:12px">${tm(p)}</span></div>
+     <div class="huge done" data-bleed>J</div><div class="top done"><span class="m" style="font-size:7px">${MOTTO}</span><span class="tim" style="font-size:11px">${dateLong}</span></div>`,
+  medium:p=>`<div class="huge live" data-bleed>${p.d}</div><div class="top live"><span class="m" style="font-size:8px">${MOTTO}</span><span class="tim" style="font-size:16px">${tm(p)}</span></div>
+     <div class="huge done" data-bleed>J</div><div class="top done"><span class="m" style="font-size:8px">${MOTTO}</span><span class="tim" style="font-size:13px">${dateLong}</span></div>`,
+  large:p=>`<div class="huge live" data-bleed>${p.d}</div><div class="top live"><span class="m" style="font-size:10px">${MOTTO}</span><span class="tim" style="font-size:20px">${tm(p)}</span></div>
+     <div class="huge done" data-bleed>J</div><div class="top done"><span class="m" style="font-size:10px">${MOTTO}</span><span class="tim" style="font-size:16px">${dateLong}</span></div>`,
+  rect:p=>`<div class="huge" data-bleed style="color:#fff">${p.d}</div><div class="top" style="left:auto;right:2px;top:2px;color:#fff;flex-direction:column;align-items:flex-end"><span class="m" style="font-size:7px">${MOTTO}</span><span class="tim" style="font-size:14px">${tm(p)}</span></div>`},
+
+ {id:'motamot',cls:'s-mot',name:'Mot à mot',tones:['Noir','Crème'],
+  lede:'Le nombre de jours, écrit en toutes lettres, remplit le widget à la manière du Manifeste : CENT / VINGT-SEPT / JOURS.',
+  fonts:'Archivo extra-condensé 850 pour les mots, chaque ligne à pleine largeur. Devise et minuteur en accent, sur une ligne en haut.',
+  notes:['Une piste qui croise « En toutes lettres » et « Manifeste » : le compte devient le texte, la devise passe en petit.','La composition change chaque jour (« cent vingt-sept » puis « cent vingt-six ») : chaque matin a son affiche.','Le minuteur reste en chiffres, en petit : c’est le seul endroit où les secondes défilent.'],
+  small:p=>`<div class="top live"><span style="font-size:7px;max-width:84px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${MOTTO}</span><span style="font-size:9px">${tm(p)}</span></div>${fill((enLettres(p.d)+' '+jours(p.d)).split(' '),'live')}
+     <div class="top done"><span style="font-size:7px">${MOTTO}</span></div>${fill(["c'est","aujour-","d'hui"],'done')}`,
+  medium:p=>`<div class="top live"><span style="font-size:8px">${MOTTO}</span><span style="font-size:11px">${tm(p)}</span></div>${fill(lines((enLettres(p.d)+' '+jours(p.d)).split(' '),2),'live')}
+     <div class="top done"><span style="font-size:8px">${MOTTO}</span><span style="font-size:9px">${dateLong}</span></div>${fill(["c'est","aujourd'hui"],'done')}`,
+  large:p=>`<div class="top live"><span style="font-size:10px">${MOTTO}</span><span style="font-size:14px">${tm(p)}</span></div>${fill((enLettres(p.d)+' '+jours(p.d)).split(' '),'live')}
+     <div class="top done"><span style="font-size:10px">${MOTTO}</span><span style="font-size:12px">${dateLong}</span></div>${fill(["c'est","aujour-","d'hui"],'done')}`,
+  rect:p=>`<div class="top"><span style="font-size:7px">${MOTTO}</span><span style="font-size:8px">${tm(p)}</span></div><div class="fill" data-fit style="top:16px">${[enLettres(p.d)+' '+jours(p.d)].map(w=>`<div>${w}</div>`).join('')}</div>`},
+];
+
+/* Remplit chaque ligne d'un bloc .fill : même hauteur pour toutes les lignes, puis la chasse
+   (axe « wdth » d'Archivo, 62 à 125 %) s'élargit ou se resserre jusqu'à toucher les deux bords.
+   Sans axe de chasse, la taille seule s'ajuste à la largeur. */
+function fitAll(){
+  document.querySelectorAll('[data-fit]').forEach(box=>{
+    if(box.offsetParent===null) return;
+    const W=box.clientWidth, H=box.clientHeight, rows=[...box.children]; if(!W||!H||!rows.length) return;
+    const lh=H/rows.length;
+    rows.forEach(r=>{
+      let fs=lh/0.82; r.style.fontSize=fs+'px';
+      const stretchable=getComputedStyle(r).fontFamily.includes('Archivo');
+      if(stretchable){
+        let lo=62, hi=125;
+        r.style.fontStretch=hi+'%';
+        if(r.scrollWidth>W){
+          for(let k=0;k<14;k++){ const mid=(lo+hi)/2; r.style.fontStretch=mid+'%'; if(r.scrollWidth>W) hi=mid; else lo=mid; }
+          r.style.fontStretch=lo+'%';
+        }
+      }
+      if(r.scrollWidth>W){ fs*=W/r.scrollWidth; r.style.fontSize=fs+'px'; }
+    });
+  });
+  document.querySelectorAll('[data-bleed]').forEach(el=>{
+    if(el.offsetParent===null) return;
+    const w=el.parentElement.clientWidth;
+    el.style.fontSize='100px'; const fs=100*(w*1.04)/(el.scrollWidth||1);
+    el.style.fontSize=fs+'px'; el.style.left=(-w*0.03)+'px'; el.style.bottom=(-fs*0.14)+'px';
+  });
+}
+function build(){
+  document.getElementById('toc').innerHTML=STYLES.map(s=>`<a href="#${s.id}">${s.name}</a>`).join('');
+  document.getElementById('styles').innerHTML=STYLES.map((s,i)=>`
+  <section class="style ${s.cls}" id="${s.id}">
+    <h2>${i+1}. ${s.name}<small>${s.tones.join(' · ')}</small></h2>
+    <p class="lede">${s.lede}</p>
+    <p class="fonts">${s.fonts}</p>
+    <div class="board">
+      <div><div class="label">${s.tones[0]} · petit, moyen</div><div class="row t1"><div class="w small" data-s="${i}" data-k="small"></div><div class="w medium" data-s="${i}" data-k="medium"></div></div></div>
+      <div><div class="label">${s.tones[1]} · petit, moyen</div><div class="row t2"><div class="w small" data-s="${i}" data-k="small"></div><div class="w medium" data-s="${i}" data-k="medium"></div></div></div>
+      <div><div class="label">${s.tones[0]} · grand</div><div class="row t1"><div class="w large" data-s="${i}" data-k="large"></div></div></div>
+      <div><div class="label">${s.tones[1]} · grand</div><div class="row t2"><div class="w large" data-s="${i}" data-k="large"></div></div></div>
+      <div><div class="label">Écran verrouillé</div><div class="lock"><div class="inline" data-inline></div><div class="slots"><div class="rect" data-s="${i}" data-k="rect"></div></div></div></div>
+    </div>
+    <ul class="notes">${s.notes.map(n=>`<li>${n}</li>`).join('')}</ul>
+  </section>`).join('');
+}
+let lastDay=-1, lastMotto='';
+function render(){
+  const p=P();
+  const full = p.d!==lastDay || MOTTO!==lastMotto;
+  document.querySelectorAll('[data-k]').forEach(el=>{
+    if(full){ el.innerHTML=STYLES[el.dataset.s][el.dataset.k](p); }
+    else { el.querySelectorAll('.tim').forEach(t=>{ if(/\d+:\d\d:\d\d/.test(t.textContent)) t.textContent=tm(p); }); }
+  });
+  document.querySelectorAll('[data-inline]').forEach(el=>{ el.textContent=`${p.d}\u202F${jours(p.d)}, ${MOTTO}`; });
+  if(full){ lastDay=p.d; lastMotto=MOTTO; }
+  fitAll();
+}
+document.querySelectorAll('.seg').forEach(seg=>seg.addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b) return;
+  seg.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  const v=b.dataset.v,c=seg.dataset.ctl,B=document.body.classList;
+  if(c==='motto'){ MOTTO=v; } if(c==='state') B.toggle('final',v==='final'); if(c==='zoom') B.toggle('zoom',v==='2');
+  lastDay=-1; render();
+}));
+build();
+(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{ render(); setInterval(render,1000); });
+</script>
+</body>
+</html>
