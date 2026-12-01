@@ -304,7 +304,7 @@ extension EnvironmentValues {
 enum DebordFace {
     typealias B = StyleBook.Debord
 
-    struct Body: View {
+    struct Composition: View {
         let ctx: FaceContext
         let mottoSize: CGFloat
         let timerSize: CGFloat
@@ -346,12 +346,12 @@ enum DebordFace {
 
     struct Square: View {
         let ctx: FaceContext
-        var body: some View { Body(ctx: ctx, mottoSize: 7, timerSize: 12) }
+        var body: some View { Composition(ctx: ctx, mottoSize: 7, timerSize: 12) }
     }
 
     struct Wide: View {
         let ctx: FaceContext
-        var body: some View { Body(ctx: ctx, mottoSize: 8, timerSize: 16) }
+        var body: some View { Composition(ctx: ctx, mottoSize: 8, timerSize: 16) }
     }
 }
 
@@ -360,7 +360,7 @@ enum DebordFace {
 enum MotAMotFace {
     typealias B = StyleBook.MotAMot
 
-    struct Body: View {
+    struct Composition: View {
         let ctx: FaceContext
         let maxLines: Int
         let topSize: CGFloat
@@ -386,12 +386,12 @@ enum MotAMotFace {
 
     struct Square: View {
         let ctx: FaceContext
-        var body: some View { Body(ctx: ctx, maxLines: 4, topSize: 7) }
+        var body: some View { Composition(ctx: ctx, maxLines: 4, topSize: 7) }
     }
 
     struct Wide: View {
         let ctx: FaceContext
-        var body: some View { Body(ctx: ctx, maxLines: 2, topSize: 8) }
+        var body: some View { Composition(ctx: ctx, maxLines: 2, topSize: 8) }
     }
 }
 
