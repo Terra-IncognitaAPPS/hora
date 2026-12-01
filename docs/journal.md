@@ -5,6 +5,11 @@ Statut : **décidé**, **proposé** (en attente de validation) ou **abandonné**
 
 ---
 
+## 2026-12-01 : pistes d'icônes
+
+- **Proposé** (`design/maquettes/icones.html`) : huit pistes typographiques, chacune avec ses quatre apparences iOS 26 / macOS 26 (claire, sombre, teintée, transparente) et à taille réelle : Deux-points, H didone, Manifeste, J−, Débord, Contour, Défonce, Italique.
+- **À faire après le choix** : dessiner l'icône retenue dans Icon Composer (fichier `.icon` en couches) et l'ajouter au projet.
+
 ## 2026-12-01 : cinq styles plein cadre dans l'app
 
 - **Décidé** (choix de l'utilisateur) : Manifeste, Contour, Défonce, Débord et Mot à mot entrent dans l'app ; Litanie est écartée. Ils viennent en tête de la liste des styles.

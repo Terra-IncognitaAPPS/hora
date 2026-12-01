@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hora, pistes d'icônes</title>
+<style>
+@font-face{font-family:"Archivo";src:url(fonts/Archivo.ttf) format("truetype");font-weight:100 900;font-stretch:62% 125%}
+@font-face{font-family:"Bebas Neue";src:url(fonts/BebasNeue-Regular.ttf) format("truetype")}
+@font-face{font-family:"Unbounded";src:url(fonts/Unbounded.ttf) format("truetype");font-weight:200 900}
+@font-face{font-family:"Inter Tight";src:url(fonts/InterTight.ttf) format("truetype");font-weight:100 900}
+@font-face{font-family:"Bodoni Moda";src:url(fonts/BodoniModa.ttf) format("truetype");font-weight:400 900}
+@font-face{font-family:"Bodoni Moda";src:url(fonts/BodoniModa-Italic.ttf) format("truetype");font-weight:400 900;font-style:italic}
+
+/* Mise en page : une planche par piste, grande icône à gauche, ses quatre apparences et l'écran d'accueil à droite. */
+:root{--page:#DCDBD7;--ink:#1c1c1b;--mute:#6b6a66;--rule:#c4c3be;color-scheme:light;
+  --sys:-apple-system,"SF Pro Text",system-ui,"Helvetica Neue",sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--page);color:var(--ink);font:14px/1.5 "Inter Tight",var(--sys);padding-block:40px 80px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+header.top{border-bottom:1px solid var(--rule);padding-bottom:24px}
+header.top h1{font:400 44px/1 "Bodoni Moda";letter-spacing:-.01em}
+header.top p{color:var(--mute);max-width:720px;margin-top:8px}
+nav.toc{display:flex;gap:18px;flex-wrap:wrap;padding:14px 0 0;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+nav.toc a{color:var(--mute);text-decoration:none}
+.notice{margin:28px 0 0;padding:14px 16px;border-left:2px solid var(--ink);background:#e6e5e1;font-size:13px;color:#3a3936;max-width:900px}
+.notice p+p{margin-top:6px}
+section.piste{padding:56px 0 28px;border-bottom:1px solid var(--rule);display:grid;grid-template-columns:auto 1fr;gap:28px 48px;align-items:start}
+@media (max-width:860px){section.piste{grid-template-columns:1fr}}
+.piste h2{font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:600}
+.piste .lede{font-size:24px;line-height:1.2;margin:6px 0 6px;max-width:620px;text-wrap:balance}
+.piste .why{color:#3a3936;font-size:13px;max-width:620px}
+.label{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin:20px 0 10px}
+.variants{display:flex;flex-wrap:wrap;gap:18px}
+.variant{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:11px;color:var(--mute)}
+.variant .bed{padding:14px;border-radius:18px}
+.bed.light{background:linear-gradient(160deg,#e9e4da,#cfc7b8)}
+.bed.dark{background:linear-gradient(160deg,#2a2d33,#0c0d10)}
+.bed.photo{background:radial-gradient(90% 90% at 20% 20%,#9db3c9 0,#56708b 50%,#2b3a4a 100%)}
+.home{margin-top:6px;display:inline-grid;grid-template-columns:repeat(4,60px);gap:22px 26px;padding:22px 24px 18px;border-radius:30px;
+  background:radial-gradient(120% 120% at 15% 0%,#c9b8a3 0,#8f7b67 45%,#3e342b 100%)}
+.home .app{display:flex;flex-direction:column;align-items:center;gap:5px;font:500 11px var(--sys);color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.35)}
+.home .ghost{width:60px;height:60px;border-radius:22.37%;background:rgba(255,255,255,.22)}
+
+/* ───── L'icône : un carré aux coins continus, dessiné dans un repère de 100 unités (1 em = 1 % du côté) ───── */
+.ico{--s:60px;width:var(--s);height:var(--s);font-size:calc(var(--s) / 100);border-radius:22.37%;position:relative;overflow:hidden;
+  background:var(--bg);color:var(--fg);box-shadow:0 .6em 1.6em rgba(0,0,0,.18),inset 0 0 0 .3em rgba(255,255,255,.06);flex:none}
+.ico *{position:absolute;white-space:nowrap;line-height:1}
+.ico.big{--s:240px}
+.ico.mid{--s:88px}
+/* Apparences iOS 26 : sombre (fond sombre, glyphe en couleur), teintée (monochrome sur noir, teinte choisie par l'utilisateur), transparente (verre). */
+.ico.v-dark{--bg:var(--dbg);--fg:var(--dfg);--tx:var(--dtx)}
+.ico.v-tint{--bg:#141414;--fg:#E8B45A;--tx:rgba(232,180,90,.18);filter:none}
+.ico.v-clear{--bg:rgba(255,255,255,.18);--fg:rgba(255,255,255,.95);--tx:rgba(255,255,255,.22);backdrop-filter:blur(10px) saturate(1.4);-webkit-backdrop-filter:blur(10px) saturate(1.4);
+  box-shadow:inset 0 0 0 .6em rgba(255,255,255,.18),0 .6em 1.6em rgba(0,0,0,.18)}
+
+/* 1. Deux-points */
+.i-colon{--bg:#C4361A;--fg:#F6EEE3;--dbg:#15110F;--dfg:#E9502E}
+.i-colon .g{left:50%;top:50%;transform:translate(-50%,-56%);font:900 118em/1 "Archivo";font-stretch:62%}
+/* 2. H didone */
+.i-didone{--bg:#F5F2EC;--fg:#161412;--dbg:#0F0E0D;--dfg:#EFEBE3}
+.i-didone .g{left:50%;top:50%;transform:translate(-50%,-52%);font:500 86em/1 "Bodoni Moda";font-variation-settings:"opsz" 96}
+/* 3. Manifeste */
+.i-man{--bg:#C4361A;--fg:#F6EEE3;--tx:#D45A3E;--dbg:#121212;--dfg:#F0B323;--dtx:#2A2410}
+.i-man .l{left:8%;color:var(--tx);font:900 29em/.86 "Archivo";text-transform:uppercase;letter-spacing:-.01em}
+.i-man .g{right:8%;bottom:4%;font:900 64em/1 "Archivo";font-stretch:62%}
+/* 4. Signal */
+.i-sig{--bg:#F0B323;--fg:#141414;--dbg:#141414;--dfg:#F0B323}
+.i-sig .bar{left:14%;right:14%;top:24%;height:4.5%;background:var(--fg)}
+.i-sig .g{left:13%;top:30%;font:400 62em/1 "Bebas Neue";letter-spacing:.01em}
+/* 5. Débord */
+.i-deb{--bg:#D7E8E2;--fg:#0F3B39;--dbg:#0F3B39;--dfg:#D7E8E2}
+.i-deb .g{left:-9%;bottom:-34%;font:800 150em/1 "Inter Tight";letter-spacing:-.08em}
+/* 6. Contour */
+.i-con{--bg:#C9D4BC;--fg:#17211A;--dbg:#17211A;--dfg:#C9D4BC}
+.i-con .l{left:12%;font:900 46em/1 "Unbounded";color:transparent;-webkit-text-stroke:calc(var(--s) * .016) var(--fg);letter-spacing:-.03em}
+.i-con .l.solid{color:var(--fg);-webkit-text-stroke:0}
+/* 7. Défonce */
+.i-def{--bg:#FFFFFF;--fg:#000000;--dbg:#000000;--dfg:#FFFFFF}
+.i-def .l{left:9%;font:400 33em/1 "Bebas Neue";color:var(--fg)}
+.i-def .g{left:50%;top:50%;transform:translate(-50%,-50%);font:400 92em/1 "Bebas Neue";color:#fff;mix-blend-mode:difference}
+.i-def.v-tint .g,.i-def.v-clear .g{mix-blend-mode:normal;color:var(--bg);-webkit-text-stroke:calc(var(--s) * .01) var(--fg)}
+/* 8. Italique */
+.i-ita{--bg:#2C1421;--fg:#EEDFCC;--dbg:#120A0F;--dfg:#D59B79}
+.i-ita .g{left:50%;top:50%;transform:translate(-52%,-56%);font:italic 400 74em/1 "Bodoni Moda";font-variation-settings:"opsz" 96;letter-spacing:-.02em}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <h1>Hora, pistes d’icônes</h1>
+    <p>Huit pistes, toutes typographiques, chacune tirée d’un style de l’app. Pour chaque piste : l’icône en grand, ses quatre apparences (claire, sombre, teintée, transparente) et sa taille réelle sur un écran d’accueil.</p>
+  </header>
+  <nav class="toc" id="toc"></nav>
+  <div class="notice">
+    <p><b>Ce que l’icône doit tenir</b> : se lire à 60 pt sur l’écran d’accueil et à 16 pt dans le Finder ou Réglages ; survivre aux apparences d’iOS 26 et de macOS 26, où le système retire les couleurs (teinte) ou les rend transparentes (verre). Les pistes à un seul signe (deux-points, H, J−) passent partout ; celles à texture (Manifeste, Contour, Défonce) gardent leur charme en grand, moins en tout petit.</p>
+    <p><b>Ensuite</b> : la piste choisie sera dessinée dans Icon Composer, l’outil d’Apple pour les icônes en couches d’iOS 26 et macOS 26 (un fichier <code>.icon</code>), avec sa version sombre et sa version teintée.</p>
+  </div>
+  <div id="pistes"></div>
+</div>
+<script>
+const PISTES=[
+ {id:'deux-points',cls:'i-colon',name:'Deux-points',lede:'Le séparateur du minuteur, seul : « : », le signe des secondes qui passent.',
+  why:'Le plus simple et le plus fort à petite taille. Archivo extra-condensé, crème sur vermillon (la palette de l’Affiche). Aucune lettre : l’icône ne dépend pas de la langue.',
+  g:()=>`<span class="g">:</span>`},
+ {id:'didone',cls:'i-didone',name:'H didone',lede:'Un H de Bodoni, déliés de cheveu, pleins monumentaux. L’initiale comme un sceau.',
+  why:'Classique et élégant, reprend le style Didone. Les déliés très fins disparaissent sous 30 pt : à dessiner avec une taille optique moyenne pour la version 16 pt.',
+  g:()=>`<span class="g">H</span>`},
+ {id:'manifeste',cls:'i-man',name:'Manifeste',lede:'EVERY / SECOND / COUNTS ton sur ton sur toute l’icône, et un « 1 » crème posé dessus.',
+  why:'Le style Manifeste en miniature. À 60 pt, la devise devient une texture de lignes que l’on reconnaît ; le « 1 » reste lisible. Sur l’écran d’accueil, c’est la plus singulière.',
+  g:()=>`<span class="l" data-fit style="top:7%">EVERY</span><span class="l" data-fit style="top:37%">SECOND</span><span class="l" data-fit style="top:67%">COUNTS</span><span class="g">1</span>`},
+ {id:'signal',cls:'i-sig',name:'J−',lede:'Le jour J et le signe moins, sous un filet épais : un panneau de quai.',
+  why:'Reprend la Signalétique : jaune de signalisation, Bebas Neue. « J− » se lit comme « bientôt » en français ; en anglais, la piste peut passer à « T− ».',
+  g:()=>`<span class="bar"></span><span class="g">J−</span>`},
+ {id:'debord',cls:'i-deb',name:'Débord',lede:'Un zéro trop grand pour l’icône, coupé par les bords. Le moment où tout s’achève.',
+  why:'Une forme pure plus qu’un caractère : très reconnaissable, même en teinte. Inter Tight 800, lagune.',
+  g:()=>`<span class="g">0</span>`},
+ {id:'contour',cls:'i-con',name:'Contour',lede:'« ho » en lettres évidées, « ra » en plein : le nom sur deux lignes, moitié vide, moitié pleine.',
+  why:'Le style Contour, en sauge. Le trait du contour doit faire au moins 1,5 % du côté pour survivre à 60 pt : c’est la limite de la piste.',
+  g:()=>`<span class="l" style="top:8%">ho</span><span class="l solid" style="top:50%">ra</span>`},
+ {id:'defonce',cls:'i-def',name:'Défonce',lede:'Trois lignes de devise en noir, un H découpé dedans qui s’inverse en traversant chaque lettre.',
+  why:'Le style Défonce, en noir et blanc. Spectaculaire en grand ; en teinte et en verre, l’inversion devient un H cerné.',
+  g:()=>`<span class="l" style="top:4%">EVERY</span><span class="l" style="top:36%">SECOND</span><span class="l" style="top:68%">COUNTS</span><span class="g">H</span>`},
+ {id:'italique',cls:'i-ita',name:'Italique',lede:'Un h minuscule en italique de Bodoni, comme une lettrine de livre ancien.',
+  why:'La piste la plus douce : aubergine et vélin. Un caractère, une couleur, beaucoup de silence. Se distingue des icônes d’horloge, toutes rondes.',
+  g:()=>`<span class="g">h</span>`},
+];
+const ico=(p,size,variant='')=>`<div class="ico ${p.cls} ${size} ${variant}">${p.g()}</div>`;
+document.getElementById('toc').innerHTML=PISTES.map(p=>`<a href="#${p.id}">${p.name}</a>`).join('');
+document.getElementById('pistes').innerHTML=PISTES.map((p,i)=>`
+ <section class="piste" id="${p.id}">
+   <div>${ico(p,'big')}</div>
+   <div>
+     <h2>${i+1}. ${p.name}</h2>
+     <p class="lede">${p.lede}</p>
+     <p class="why">${p.why}</p>
+     <div class="label">Apparences iOS 26 et macOS 26</div>
+     <div class="variants">
+       <div class="variant"><div class="bed light">${ico(p,'mid')}</div>Claire</div>
+       <div class="variant"><div class="bed dark">${ico(p,'mid','v-dark')}</div>Sombre</div>
+       <div class="variant"><div class="bed dark">${ico(p,'mid','v-tint')}</div>Teintée</div>
+       <div class="variant"><div class="bed photo">${ico(p,'mid','v-clear')}</div>Transparente</div>
+     </div>
+     <div class="label">Taille réelle, écran d’accueil</div>
+     <div class="home">
+       <div class="app"><div class="ghost"></div>Notes</div>
+       <div class="app">${ico(p,'')}Hora</div>
+       <div class="app"><div class="ghost"></div>Météo</div>
+       <div class="app"><div class="ghost"></div>Photos</div>
+     </div>
+   </div>
+ </section>`).join('');
+/* Chaque ligne du Manifeste touche les deux bords : la chasse d'Archivo varie (62 à 125 %). */
+function fitLines(){
+  document.querySelectorAll('[data-fit]').forEach(el=>{
+    const W=el.parentElement.clientWidth*0.84; let lo=62, hi=125;
+    el.style.fontStretch=hi+'%';
+    if(el.scrollWidth>W){ for(let k=0;k<14;k++){ const m=(lo+hi)/2; el.style.fontStretch=m+'%'; if(el.scrollWidth>W) hi=m; else lo=m; } el.style.fontStretch=lo+'%'; }
+  });
+}
+(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{ fitLines(); setTimeout(fitLines,400); });
+</script>
+</body>
+</html>
