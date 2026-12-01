@@ -10,7 +10,7 @@ let package = Package(
     platforms: [.iOS(.v17), .macOS(.v14)],
     products: [.library(name: "HoraCore", targets: ["HoraCore"])],
     targets: [
-        .target(name: "HoraCore", path: "Core"),
-        .testTarget(name: "HoraCoreTests", dependencies: ["HoraCore"], path: "Tests/HoraCoreTests"),
+        .target(name: "HoraCore"),
+        .testTarget(name: "HoraCoreTests", dependencies: ["HoraCore"]),
     ]
 )

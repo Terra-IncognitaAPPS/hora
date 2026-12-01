@@ -69,8 +69,8 @@ Les contraintes de CloudKit sont les suivantes : toutes les propriétés doivent
 
 - App `io.terra-incognita.hora`, extension `io.terra-incognita.hora.widgets`, groupe d'app `group.io.terra-incognita.hora`, conteneur iCloud `iCloud.io.terra-incognita.hora`.
 - **L'app** ouvre le magasin dans le conteneur du groupe, avec `ModelConfiguration(groupContainer: .identifier(…), cloudKitDatabase: .private(…))`. C'est elle seule qui synchronise.
-- **L'extension** ouvre le *même fichier*, avec `cloudKitDatabase: .none`, en lecture seule. Un ingénieur Apple le recommande sur les forums : le widget ne doit pas synchroniser, c'est le rôle de l'app.
-- Quand des données changent, l'app appelle `WidgetCenter.shared.reloadAllTimelines()`. Cela vaut pour une modification locale comme pour un changement distant (`NSPersistentStoreRemoteChange`).
+- **L'extension** n'ouvre pas ce magasin (décision du 2026-12-01, remplace la première proposition). L'app publie un instantané JSON de tous les compteurs dans le conteneur du groupe (`countdowns.json`, via `SnapshotStore`) ; le widget, Siri et la configuration des widgets lisent ce fichier.
+- À chaque changement, local ou venu d'iCloud (la requête `@Query` de l'écran principal se met à jour), l'app republie l'instantané s'il a changé et appelle `WidgetCenter.shared.reloadAllTimelines()`.
 
 ⚠︎ **Limite à connaître** : un compteur créé sur l'iPhone n'atteint le widget du Mac que lorsque l'app Mac a tourné et synchronisé. Sans l'app ouverte, le widget du Mac peut rester en retard. Plusieurs parades sont possibles, à décider en vague 2 :
 

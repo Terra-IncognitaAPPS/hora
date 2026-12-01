@@ -12,6 +12,7 @@ Brief complet : [docs/brief.md](docs/brief.md). Historique des décisions : [doc
 - `docs/faisabilite-widgets.md` : ce que WidgetKit permet pour les secondes en direct.
 - `docs/architecture.md` : cibles, modèle de données, groupe d'app, widgets, App Intents.
 - `design/maquettes/index.html` : planche d'épreuves des quatre styles, avec les polices embarquées.
+- `README.md` : générer le projet Xcode (XcodeGen), tester, vérifier sur appareil.
 
 ## Stack
 
@@ -38,7 +39,7 @@ Brief complet : [docs/brief.md](docs/brief.md). Historique des décisions : [doc
 - Les jours ne passent pas par le minuteur : une entrée de chronologie à chaque changement de jour. L'intervalle du minuteur reste toujours sous 24 h.
 - Dans un widget, le texte minuterie s'étire sur toute la largeur : lui donner un cadre fixe et un `multilineTextAlignment`.
 - Écran verrouillé : rendu monochrome imposé. Le widget en ligne utilise la police du système. En mode toujours allumé, les secondes sont masquées : afficher les jours seuls.
-- Le widget ne synchronise pas : il lit le magasin du groupe en lecture seule. L'app synchronise et recharge les chronologies.
+- Le widget ne synchronise pas et n'ouvre pas SwiftData : il lit l'instantané JSON publié par l'app dans le groupe d'app (`SnapshotStore`).
 
 ## Les quatre styles (décidé ; ajustements fins possibles)
 
@@ -51,23 +52,18 @@ Brief complet : [docs/brief.md](docs/brief.md). Historique des décisions : [doc
 
 ## État du projet
 
-**Vague 1 : conception validée, prêt à coder.** Aucun code Swift écrit pour l'instant.
+**Vagues 1, 2 et 3 écrites, pas encore compilées dans Xcode.** La session cloud n'a ni Mac ni Xcode : seul le cœur `HoraCore` a été compilé et testé (30 tests, sous Linux) ; le reste a passé une vérification de syntaxe.
 
 Fait :
-- [x] Dépôt Git local, brief, CLAUDE.md, journal
-- [x] Étude de faisabilité des secondes en direct
-- [x] Maquettes HTML des quatre styles (petit, moyen, écran verrouillé ; clair et sombre ; état final)
-- [x] Architecture validée
-- [x] Arbitrages : `04 : 12 : 57` dans l'app, jours en blocs de 24 h, iOS 26 et macOS 26
-- [x] Styles et polices choisis
-- [x] Identifiants : `io.terra-incognita.hora`, `group.io.terra-incognita.hora`, `iCloud.io.terra-incognita.hora`
+- [x] Conception : brief, faisabilité, maquettes, architecture, arbitrages (voir le journal)
+- [x] Dépôt GitHub privé `Terra-IncognitaAPPS/hora`
+- [x] `Packages/HoraCore` : calcul du temps (blocs de 24 h), formats, contenu des faces, instantanés ; tests
+- [x] `Shared` : polices et styles, faces des quatre styles (petit, moyen, grand, très grand, verrouillé, plein écran), entités App Intents
+- [x] `Widgets` : écran d'accueil, écran verrouillé, StandBy, Mac ; secondes en direct ; configuration par appui long
+- [x] `App` : liste (planche d'épreuves), atelier, pendule (iPhone, fenêtre flottante sur Mac), affiche, « Ce qui est arrivé », réglages et devises, calendrier, Siri
+- [x] `project.yml` (XcodeGen), droits, README
 
-- [x] Dépôt GitHub privé `Terra-IncognitaAPPS/hora`, branche `main`
-
-Points ouverts :
-- Aucun bloquant de conception. Le reste se tranche sur appareil (voir faisabilite-widgets.md).
-
-Prochaine étape : projet Xcode, paquet `HoraKit` (temps et typographie, avec tests), puis un widget de test minimal sur appareil pour lever les inconnues listées dans `docs/faisabilite-widgets.md`.
+Prochaine étape (sur le Mac) : `xcodegen generate`, première compilation et corrections, puis la liste « À vérifier sur appareil » du README.
 
 ## Conventions
 

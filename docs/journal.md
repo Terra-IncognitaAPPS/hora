@@ -5,6 +5,17 @@ Statut : **décidé**, **proposé** (en attente de validation) ou **abandonné**
 
 ---
 
+## 2026-12-01 : vagues 1 à 3 écrites
+
+- **Décidé** : le widget ne lit plus le magasin SwiftData. L'app publie un instantané JSON de tous les compteurs dans le conteneur du groupe d'app (`SnapshotStore`) ; le widget, Siri et la configuration des widgets lisent ce fichier. C'est plus simple et plus sûr que d'ouvrir le même magasin dans deux processus. Le widget ne synchronise toujours pas.
+- **Décidé** : un seul type de widget couvre toutes les tailles (écran d'accueil, écran verrouillé, StandBy, Mac). Toucher un widget ouvre la pendule de son compteur.
+- **Décidé** : un compteur « Depuis » réglé sur une date future compte d'abord à rebours jusqu'à son départ.
+- **Décidé** : l'affiche ne garde par défaut que les jours (une image est figée) ; une option ajoute les heures, minutes et secondes.
+- **Décidé** : les épreuves de l'atelier montrent le format du widget (`4:12:57`) ; la liste, la pendule et l'affiche celui de l'app (`04 : 12 : 57`).
+- **Décidé** : libellés des faces en français, en anglais si l'appareil est en anglais (« days », « T−127 »). Interface de l'app en français.
+- **Décidé** : le projet Xcode est décrit par `project.yml` (XcodeGen), le `.xcodeproj` n'est pas versionné. La logique pure vit dans le paquet `Packages/HoraCore`, testé sous Linux (30 tests).
+- **Constat** : le code SwiftUI, WidgetKit, SwiftData et App Intents n'a pas pu être compilé dans la session cloud (pas de Mac ni de Xcode) ; seule sa syntaxe a été vérifiée. Première compilation à faire dans Xcode.
+
 ## 2026-12-01 : dépôt en ligne
 
 - **Fait** : dépôt privé `Terra-IncognitaAPPS/hora` créé à la main, historique local poussé sur `main`.
