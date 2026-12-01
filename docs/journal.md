@@ -5,6 +5,10 @@ Statut : **décidé**, **proposé** (en attente de validation) ou **abandonné**
 
 ---
 
+## 2026-12-01 : dépôt en ligne
+
+- **Fait** : dépôt privé `Terra-IncognitaAPPS/hora` créé à la main, historique local poussé sur `main`.
+
 ## 2026-12-01 : choix laissés à Claude
 
 - **Décidé** : Éditorial en **EB Garamond** (elzéviriens tabulaires, petites capitales, vraie italique) ; Didone en **Bodoni Moda** ; Grotesque en **Inter Tight** ; Machine en **IBM Plex Mono**, compte écrit « J−127 » (« J+43 » pour Depuis, « J » à l'arrivée).

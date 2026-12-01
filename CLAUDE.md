@@ -62,8 +62,7 @@ Fait :
 - [x] Styles et polices choisis
 - [x] Identifiants : `io.terra-incognita.hora`, `group.io.terra-incognita.hora`, `iCloud.io.terra-incognita.hora`
 
-En attente :
-- [ ] Dépôt GitHub `Terra-IncognitaAPPS/Hora` à créer à la main (la session cloud ne peut pas créer de dépôt), puis poussée
+- [x] Dépôt GitHub privé `Terra-IncognitaAPPS/hora`, branche `main`
 
 Points ouverts :
 - Aucun bloquant de conception. Le reste se tranche sur appareil (voir faisabilite-widgets.md).
