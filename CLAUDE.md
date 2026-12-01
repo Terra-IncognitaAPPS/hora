@@ -24,7 +24,7 @@ Brief complet : [docs/brief.md](docs/brief.md). Historique des décisions : [doc
 
 1. **Chiffres à chasse fixe** : `tnum` ou `monospacedDigit()`. Les chiffres ne bougent jamais latéralement quand les secondes défilent. Toute police doit réellement avoir `tnum` : le vérifier dans le fichier, pas sur la foi de sa réputation.
 2. **La devise est toujours plus petite et plus discrète que le nombre.**
-3. **Une seule couleur de texte, un fond uni.** Au plus un accent discret, réglable (désactivé par défaut).
+3. **Une seule couleur de texte, un fond uni.** Au plus un accent discret, réglable (désactivé par défaut). L'utilisateur choisit librement ces couleurs.
 4. **Marges généreuses** : un widget n'est jamais plein.
 5. **Rien de décoratif** : ni icônes, ni barres de progression, ni animations décoratives, ni confettis.
 6. **Hors périmètre** : notifications et rappels (rôle de Kronos), compte à rebours de la vie entière (rôle de Moira), partage social, comptes multiples.
@@ -41,14 +41,19 @@ Brief complet : [docs/brief.md](docs/brief.md). Historique des décisions : [doc
 - Écran verrouillé : rendu monochrome imposé. Le widget en ligne utilise la police du système. En mode toujours allumé, les secondes sont masquées : afficher les jours seuls.
 - Le widget ne synchronise pas et n'ouvre pas SwiftData : il lit l'instantané JSON publié par l'app dans le groupe d'app (`SnapshotStore`).
 
-## Les quatre styles (décidé ; ajustements fins possibles)
+## Les styles (décidés)
 
-| Style | Police | Chiffres | Devise |
-|---|---|---|---|
-| Didone | Bodoni Moda (axe optique) | alignés tabulaires | capitales espacées |
-| Grotesque | Inter Tight | tabulaires | capitales espacées |
-| Machine | IBM Plex Mono | chasse fixe, compte « J−127 » | capitales mono |
-| Éditorial | EB Garamond (à la place de Fraunces) | elzéviriens tabulaires | italique |
+| Style | Police | Palette par défaut |
+|---|---|---|
+| Affiche | Archivo extra-condensé (axe de chasse à 62 %), devise verticale | Vermillon |
+| Signalétique | Bebas Neue, filet épais | Signal |
+| Large | Unbounded 800/300, tout en bas de casse | Sauge |
+| Didone | Bodoni Moda (axe optique) | Papier |
+| Grotesque | Inter Tight | Craie |
+| Machine | IBM Plex Mono, compte « J−127 » | Acier |
+| Éditorial | EB Garamond, elzéviriens | Vélin |
+
+Les couleurs sont indépendantes du style : quatorze palettes (clair et sombre) dans `PaletteLibrary`, ou des couleurs libres. Toute palette fournie garde un contraste d'au moins 4,5:1.
 
 ## État du projet
 

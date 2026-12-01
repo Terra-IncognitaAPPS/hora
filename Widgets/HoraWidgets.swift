@@ -43,6 +43,8 @@ struct CountdownEntry: TimelineEntry {
     let snapshot: CountdownSnapshot?
     var style: StyleID? = nil
     var tone: Tone? = nil
+    /// Palette imposée par la configuration du widget ; `nil` = celle du compteur.
+    var paletteID: String? = nil
 }
 
 struct CountdownProvider: AppIntentTimelineProvider {
@@ -55,7 +57,8 @@ struct CountdownProvider: AppIntentTimelineProvider {
         // Dans la galerie de widgets, sans compteur encore : l'exemple « Every Second Counts ».
         let snapshot = resolve(configuration) ?? (context.isPreview ? .sample(now: now) : nil)
         return CountdownEntry(date: now, snapshot: snapshot,
-                              style: configuration.style.style, tone: configuration.tone.tone)
+                              style: configuration.style.style, tone: configuration.tone.tone,
+                              paletteID: configuration.palette.paletteID)
     }
 
     func timeline(for configuration: ConfigureCountdownIntent, in context: Context) async -> Timeline<CountdownEntry> {
@@ -70,7 +73,8 @@ struct CountdownProvider: AppIntentTimelineProvider {
                                                  precision: snapshot.precision, from: now, limit: 40)
         let entries = dates.map {
             CountdownEntry(date: $0, snapshot: snapshot,
-                           style: configuration.style.style, tone: configuration.tone.tone)
+                           style: configuration.style.style, tone: configuration.tone.tone,
+                              paletteID: configuration.palette.paletteID)
         }
         let arrives = snapshot.direction == .until && dates.last.map { $0 >= snapshot.target } == true
         return Timeline(entries: entries, policy: arrives ? .never : .atEnd)
@@ -101,13 +105,13 @@ struct CountdownWidgetView: View {
             let tone = entry.tone ?? snapshot.tone
             let content = FaceContentBuilder.make(snapshot, at: entry.date, rendering: .widgetLive, style: style)
             let colors = renderingMode == .fullColor
-                ? StylePalette.colors(style: style, tone: tone, scheme: colorScheme, accent: snapshot.accent)
+                ? StylePalette.colors(for: snapshot, style: style, tone: tone, paletteID: entry.paletteID, scheme: colorScheme)
                 : FaceColors.systemTinted
             CountdownFace(content: content, family: FaceFamily(family), colors: colors, inWidget: true)
                 .containerBackground(colors.background, for: .widget)
                 .widgetURL(URL(string: "hora://clock/\(snapshot.id.uuidString)"))
         } else {
-            let colors = StylePalette.colors(style: .editorial, tone: .system, scheme: colorScheme, accent: false)
+            let colors = StylePalette.colors(paletteID: "velin", dark: colorScheme == .dark)
             Text("Crée un compteur dans Hora.")
                 .font(StyleBook.Editorial.motto.font(13))
                 .multilineTextAlignment(.center)

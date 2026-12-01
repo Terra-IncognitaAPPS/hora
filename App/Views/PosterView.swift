@@ -101,7 +101,7 @@ struct PosterCanvas: View {
     let now: Date
 
     var body: some View {
-        let colors = StylePalette.colors(style: snapshot.style, dark: dark, accent: snapshot.accent)
+        let colors = StylePalette.colors(for: snapshot, dark: dark)
         let content = FaceContentBuilder.make(snapshot, at: now, rendering: .app)
         ZStack {
             colors.background

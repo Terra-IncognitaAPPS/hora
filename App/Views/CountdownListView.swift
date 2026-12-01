@@ -66,7 +66,7 @@ struct ProofCard: View {
     @Environment(\.colorScheme) private var scheme
 
     var body: some View {
-        let colors = StylePalette.colors(style: snapshot.style, tone: snapshot.tone, scheme: scheme, accent: snapshot.accent)
+        let colors = StylePalette.colors(for: snapshot, scheme: scheme)
         let content = FaceContentBuilder.make(snapshot, at: now, rendering: .app)
         let size = family.proofSize
         CountdownFace(content: content, family: family, colors: colors)

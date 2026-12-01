@@ -57,11 +57,25 @@ struct WorkshopView: View {
                     ForEach(Precision.allCases) { Text($0.displayName).tag($0) }
                 }
                 StylePicker(selection: $countdown.style, snapshot: countdown.snapshot)
+            }
+
+            Section {
+                PalettePicker(countdown: countdown)
+                if countdown.paletteID == PaletteLibrary.customID {
+                    CustomColorsEditor(countdown: countdown)
+                }
                 Picker("Ton", selection: $countdown.tone) {
                     ForEach(Tone.allCases) { Text($0.displayName).tag($0) }
                 }
                 .pickerStyle(.segmented)
-                Toggle("Accent discret sur la devise", isOn: $countdown.accentOn)
+                .disabled(countdown.paletteID == PaletteLibrary.customID)
+                Toggle("Accent sur la devise", isOn: $countdown.accentOn)
+            } header: {
+                Text("Couleurs")
+            } footer: {
+                Text(countdown.paletteID == PaletteLibrary.customID
+                     ? "Couleurs libres : elles restent les mêmes en mode clair et en mode sombre."
+                     : "Chaque palette a une version claire et une version sombre ; le ton choisit laquelle.")
             }
 
             Section {
@@ -114,7 +128,7 @@ struct ProofSheet: View {
     var body: some View {
         TimelineView(.periodic(from: .now, by: 1)) { timeline in
             let content = FaceContentBuilder.make(snapshot, at: timeline.date, rendering: .widgetPreview)
-            let colors = StylePalette.colors(style: snapshot.style, tone: snapshot.tone, scheme: scheme, accent: snapshot.accent)
+            let colors = StylePalette.colors(for: snapshot, scheme: scheme)
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(alignment: .top, spacing: 20) {
                     ForEach(families) { family in
@@ -203,7 +217,7 @@ struct StylePicker: View {
     private func thumbnail(_ style: StyleID) -> some View {
         var s = snapshot
         s.style = style
-        let colors = StylePalette.colors(style: style, tone: s.tone, scheme: scheme, accent: s.accent)
+        let colors = StylePalette.colors(for: s, scheme: scheme)
         let content = FaceContentBuilder.make(s, at: Date(), rendering: .widgetPreview)
         return ProofFrame(content: content, family: .small, colors: colors, scale: 0.55)
             .overlay(
@@ -253,5 +267,110 @@ struct TimeZonePicker: View {
         }
         .searchable(text: $query, prompt: "Ville ou région")
         .navigationTitle("Fuseau horaire")
+    }
+}
+
+/// Le choix des couleurs : la palette du style, une palette de la bibliothèque, ou des couleurs libres.
+/// Chaque choix est montré par une épreuve dans le style du compteur.
+struct PalettePicker: View {
+    @Bindable var countdown: Countdown
+    @Environment(\.colorScheme) private var scheme
+
+    var body: some View {
+        ScrollView(.horizontal, showsIndicators: false) {
+            HStack(alignment: .top, spacing: 12) {
+                option(id: nil, title: "Du style")
+                ForEach(PaletteLibrary.all) { palette in
+                    option(id: palette.id, title: palette.name)
+                }
+                option(id: PaletteLibrary.customID, title: "Libres")
+            }
+            .padding(.vertical, 4)
+        }
+    }
+
+    private func option(id: String?, title: String) -> some View {
+        let selected = countdown.paletteID == id
+        var snapshot = countdown.snapshot
+        snapshot.paletteID = id
+        if id == PaletteLibrary.customID && snapshot.customColors == nil {
+            snapshot.customColors = currentColorsAsCustom()
+        }
+        let colors = StylePalette.colors(for: snapshot, scheme: scheme)
+        let content = FaceContentBuilder.make(snapshot, at: Date(), rendering: .widgetPreview)
+        return Button {
+            if id == PaletteLibrary.customID && countdown.customColors == nil {
+                // On part de ce qui est affiché, pour ajuster plutôt que tout recommencer.
+                countdown.customColors = currentColorsAsCustom()
+            }
+            countdown.paletteID = id
+        } label: {
+            VStack(spacing: 6) {
+                ProofFrame(content: content, family: .small, colors: colors, scale: 0.45)
+                    .overlay(
+                        RoundedRectangle(cornerRadius: 22 * 0.45, style: .continuous)
+                            .strokeBorder(Color.primary.opacity(selected ? 0.9 : 0.12), lineWidth: selected ? 1.5 : 0.5)
+                    )
+                Text(title)
+                    .font(.caption)
+                    .fontWeight(selected ? .semibold : .regular)
+            }
+        }
+        .buttonStyle(.plain)
+        .accessibilityAddTraits(selected ? .isSelected : [])
+    }
+
+    private func currentColorsAsCustom() -> CustomColors {
+        var snapshot = countdown.snapshot
+        snapshot.customColors = nil
+        if snapshot.paletteID == PaletteLibrary.customID { snapshot.paletteID = nil }
+        let dark = countdown.tone == .dark || (countdown.tone == .system && scheme == .dark)
+        let c = PaletteLibrary.resolve(style: snapshot.style, paletteID: snapshot.paletteID, custom: nil, dark: dark)
+        return CustomColors(background: c.background, ink: c.ink, accent: c.accent)
+    }
+}
+
+/// Les trois couleurs libres : fond, texte, accent. Avertit quand le texte devient difficile à lire.
+struct CustomColorsEditor: View {
+    @Bindable var countdown: Countdown
+
+    var body: some View {
+        let colors = countdown.customColors ?? CustomColors(background: 0xFFFFFF, ink: 0x000000, accent: 0xE5321E)
+        ColorPicker("Fond", selection: binding(\.background, colors), supportsOpacity: false)
+        ColorPicker("Texte", selection: binding(\.ink, colors), supportsOpacity: false)
+        ColorPicker("Accent", selection: binding(\.accent, colors), supportsOpacity: false)
+        if colors.contrast < 4.5 {
+            Label("Contraste faible (\(colors.contrast.formatted(.number.precision(.fractionLength(1)))):1) : la devise sera difficile à lire.",
+                  systemImage: "exclamationmark.triangle")
+                .font(.footnote)
+                .foregroundStyle(.secondary)
+        }
+    }
+
+    private func binding(_ keyPath: WritableKeyPath<CustomColors, Int>, _ current: CustomColors) -> Binding<Color> {
+        Binding(
+            get: { Color(hex: UInt32(current[keyPath: keyPath])) },
+            set: { newValue in
+                guard let hex = newValue.rgbHex else { return }
+                var updated = countdown.customColors ?? current
+                updated[keyPath: keyPath] = hex
+                countdown.customColors = updated
+            }
+        )
+    }
+}
+
+extension Color {
+    /// La couleur en 0xRRGGBB (sRGB), pour la stocker dans iCloud.
+    var rgbHex: Int? {
+        #if os(iOS)
+        var r: CGFloat = 0, g: CGFloat = 0, b: CGFloat = 0, a: CGFloat = 0
+        guard UIColor(self).getRed(&r, &g, &b, &a) else { return nil }
+        #else
+        guard let c = NSColor(self).usingColorSpace(.sRGB) else { return nil }
+        let r = c.redComponent, g = c.greenComponent, b = c.blueComponent
+        #endif
+        func byte(_ v: CGFloat) -> Int { Int((min(max(v, 0), 1) * 255).rounded()) }
+        return (byte(r) << 16) | (byte(g) << 8) | byte(b)
     }
 }

@@ -1,10 +1,37 @@
 import HoraCore
 import SwiftUI
 
-/// Les spécifications typographiques des quatre styles, reprises des maquettes validées
+/// Les spécifications typographiques des styles, reprises des maquettes validées
 /// (`design/maquettes/index.html`). Les tailles sont celles du petit widget ; les faces les
 /// multiplient par un facteur d'échelle.
 enum StyleBook {
+    enum Affiche {
+        static let motto = TypeSpec(face: .archivo, weight: 600, width: 100, features: ["tnum"], trackingEm: 0.32, uppercase: true)
+        static let number = TypeSpec(face: .archivo, weight: 850, width: 62, features: ["tnum", "lnum"], trackingEm: -0.02)
+        static let unit = TypeSpec(face: .archivo, weight: 700, width: 75, features: ["tnum"], trackingEm: 0.06, uppercase: true)
+        static let timer = TypeSpec(face: .archivo, weight: 600, width: 62, features: ["tnum", "lnum"], trackingEm: 0.01)
+        static let arrival = TypeSpec(face: .archivo, weight: 850, width: 62, features: ["tnum"], uppercase: true)
+        static let date = TypeSpec(face: .archivo, weight: 700, width: 75, features: ["tnum"], trackingEm: 0.06, uppercase: true)
+    }
+
+    enum Signal {
+        static let motto = TypeSpec(face: .bebas, trackingEm: 0.06, uppercase: true)
+        static let number = TypeSpec(face: .bebas, trackingEm: 0.01)
+        static let unit = TypeSpec(face: .bebas, trackingEm: 0.12, uppercase: true)
+        static let timer = TypeSpec(face: .bebas, trackingEm: 0.06)
+        static let arrival = TypeSpec(face: .bebas, uppercase: true)
+        static let date = TypeSpec(face: .bebas, trackingEm: 0.06, uppercase: true)
+    }
+
+    enum Large {
+        static let motto = TypeSpec(face: .unbounded, weight: 400, features: ["tnum"], trackingEm: 0.01, lowercase: true)
+        static let number = TypeSpec(face: .unbounded, weight: 800, features: ["tnum"], trackingEm: -0.05)
+        static let unit = TypeSpec(face: .unbounded, weight: 300, features: ["tnum"])
+        static let timer = TypeSpec(face: .unbounded, weight: 300, features: ["tnum"], trackingEm: -0.02)
+        static let arrival = TypeSpec(face: .unbounded, weight: 800, features: ["tnum"], trackingEm: -0.05, lowercase: true)
+        static let date = TypeSpec(face: .unbounded, weight: 300, features: ["tnum"])
+    }
+
     enum Didone {
         static let motto = TypeSpec(face: .bodoni, weight: 500, opticalSize: 6, trackingEm: 0.28, uppercase: true)
         static let number = TypeSpec(face: .bodoni, weight: 500, opticalSize: 96, features: ["lnum", "tnum"], trackingEm: -0.01)
@@ -59,27 +86,39 @@ struct FaceColors {
 }
 
 enum StylePalette {
-    static func colors(style: StyleID, dark: Bool, accent: Bool) -> FaceColors {
-        let (bg, ink, acc): (UInt32, UInt32, UInt32) = switch (style, dark) {
-        case (.didone, false): (0xF5F2EC, 0x161412, 0x9E2A1E)
-        case (.didone, true): (0x0F0E0D, 0xEFEBE3, 0xD4573F)
-        case (.grotesque, false): (0xF1F1EF, 0x111111, 0xD9381E)
-        case (.grotesque, true): (0x121212, 0xF1F1EF, 0xFF5A36)
-        case (.machine, false): (0xE8E7E2, 0x1A1A18, 0xB5651D)
-        case (.machine, true): (0x0B0C0B, 0xD8D5CA, 0xE8A33D)
-        case (.editorial, false): (0xF3EEE4, 0x2A241E, 0x8A3A2B)
-        case (.editorial, true): (0x1A1714, 0xECE4D6, 0xC98B6B)
-        }
-        return FaceColors(background: Color(hex: bg), ink: Color(hex: ink), accent: Color(hex: acc), accentOn: accent)
-    }
-
-    static func colors(style: StyleID, tone: Tone, scheme: ColorScheme, accent: Bool) -> FaceColors {
+    /// Les couleurs effectives d'un compteur, avec les surcharges éventuelles d'un widget.
+    static func colors(for snapshot: CountdownSnapshot, style: StyleID? = nil, tone: Tone? = nil,
+                       paletteID: String? = nil, scheme: ColorScheme) -> FaceColors {
+        let tone = tone ?? snapshot.tone
         let dark = switch tone {
         case .light: false
         case .dark: true
         case .system: scheme == .dark
         }
-        return colors(style: style, dark: dark, accent: accent)
+        return colors(for: snapshot, style: style, dark: dark, paletteID: paletteID)
+    }
+
+    static func colors(for snapshot: CountdownSnapshot, style: StyleID? = nil, dark: Bool,
+                       paletteID: String? = nil) -> FaceColors {
+        let resolved = PaletteLibrary.resolve(style: style ?? snapshot.style,
+                                              paletteID: paletteID ?? snapshot.paletteID,
+                                              custom: snapshot.customColors, dark: dark)
+        return FaceColors(resolved, accentOn: snapshot.accent)
+    }
+
+    /// Couleurs d'une palette nommée, hors de tout compteur (aperçus, état vide).
+    static func colors(paletteID: String, dark: Bool, accent: Bool = false) -> FaceColors {
+        let palette = PaletteLibrary.palette(id: paletteID) ?? PaletteLibrary.all[0]
+        return FaceColors(palette.colors(dark: dark), accentOn: accent)
+    }
+}
+
+extension FaceColors {
+    init(_ colors: PaletteColors, accentOn: Bool) {
+        self.init(background: Color(hex: UInt32(colors.background)),
+                  ink: Color(hex: UInt32(colors.ink)),
+                  accent: Color(hex: UInt32(colors.accent)),
+                  accentOn: accentOn)
     }
 }
 
@@ -98,6 +137,9 @@ extension Color {
 extension StyleID {
     var displayName: String {
         switch self {
+        case .affiche: "Affiche"
+        case .signal: "Signalétique"
+        case .large: "Large"
         case .didone: "Didone"
         case .grotesque: "Grotesque"
         case .machine: "Machine"

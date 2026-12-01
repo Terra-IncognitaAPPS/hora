@@ -5,6 +5,14 @@ Statut : **décidé**, **proposé** (en attente de validation) ou **abandonné**
 
 ---
 
+## 2026-12-01 : trois nouveaux styles et couleurs au choix
+
+- **Décidé** (choix de l'utilisateur) : Affiche, Signalétique et Large rejoignent les quatre premiers styles, qui restent disponibles. Les nouveaux viennent en tête de liste.
+- **Décidé** : les couleurs sont séparées des styles. Une bibliothèque de quatorze palettes (chacune en clair et en sombre) est disponible pour tous les styles ; chaque style a la sienne par défaut. L'utilisateur peut aussi choisir des couleurs libres (fond, texte, accent), qui ne dépendent pas du ton.
+- **Décidé** : le widget peut imposer sa propre palette par appui long (« Couleurs »), comme le style et le ton.
+- **Décidé** : toute palette fournie garantit un contraste texte/fond d'au moins 4,5:1 (test automatique). Le vermillon de la maquette (3,9:1) est assombri en #C4361A. Pour les couleurs libres, l'atelier avertit sous 4,5:1 sans bloquer.
+- **Modèle** : `Countdown` gagne `paletteID` et trois couleurs libres optionnelles (compatible CloudKit, sans migration manuelle).
+
 ## 2026-12-01 : deuxième planche de styles
 
 - **Proposé** : huit nouveaux styles, plus francs, dans `design/maquettes/propositions-2.html` : Affiche (Archivo extra-condensé, vermillon), Signalétique (Bebas Neue, jaune de signalisation), Nocturne (Jost hairline, bleu nuit), Phosphore (VT323, ambre), Lapidaire (Cinzel, jours en chiffres romains), En toutes lettres (Cormorant Garamond italique, jours et heures en mots, sans secondes), Large (Unbounded, sauge), Gazette (Old Standard, une de journal).

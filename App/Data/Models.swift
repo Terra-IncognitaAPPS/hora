@@ -20,6 +20,12 @@ final class Countdown {
     var createdAt: Date = Date()
     /// Identifiant de l'événement de calendrier d'origine (lecture seule, sans lien vivant).
     var calendarEventID: String?
+    /// Palette choisie (`nil` = celle du style, "custom" = couleurs libres).
+    var paletteID: String?
+    /// Couleurs libres, en 0xRRGGBB.
+    var customBackground: Int?
+    var customInk: Int?
+    var customAccent: Int?
 
     init(motto: String = "", targetDate: Date, timeZoneID: String = TimeZone.current.identifier,
          direction: Direction = .until, precision: Precision = .full, style: StyleID = .didone,
@@ -62,10 +68,23 @@ final class Countdown {
         set { timeZoneID = newValue.identifier }
     }
 
+    var customColors: CustomColors? {
+        get {
+            guard let customBackground, let customInk else { return nil }
+            return CustomColors(background: customBackground, ink: customInk, accent: customAccent ?? customInk)
+        }
+        set {
+            customBackground = newValue?.background
+            customInk = newValue?.ink
+            customAccent = newValue?.accent
+        }
+    }
+
     var snapshot: CountdownSnapshot {
         CountdownSnapshot(id: id, motto: motto, target: targetDate, timeZoneID: timeZoneID,
                           direction: direction, precision: precision, style: style, tone: tone,
-                          accent: accentOn, sortIndex: sortIndex)
+                          accent: accentOn, sortIndex: sortIndex,
+                          paletteID: paletteID, customColors: customColors)
     }
 
     func hasArrived(at now: Date = Date()) -> Bool {

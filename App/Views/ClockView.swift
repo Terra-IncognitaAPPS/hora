@@ -11,7 +11,7 @@ struct ClockFace: View {
     @Environment(\.colorScheme) private var scheme
 
     var body: some View {
-        let colors = StylePalette.colors(style: snapshot.style, tone: snapshot.tone, scheme: scheme, accent: snapshot.accent)
+        let colors = StylePalette.colors(for: snapshot, scheme: scheme)
         TimelineView(.periodic(from: .now, by: 1)) { timeline in
             GeometryReader { geo in
                 // Marges généreuses : une pendule n'est jamais pleine non plus.

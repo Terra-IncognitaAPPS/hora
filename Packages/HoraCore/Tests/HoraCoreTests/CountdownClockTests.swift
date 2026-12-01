@@ -283,3 +283,48 @@ final class SnapshotStoreTests: XCTestCase {
         XCTAssertEqual(store.defaultCountdown(at: now)?.motto, "proche")
     }
 }
+
+final class PaletteTests: XCTestCase {
+    func testEveryStyleHasADefaultPalette() {
+        for style in StyleID.allCases {
+            XCTAssertNotNil(PaletteLibrary.palette(id: PaletteLibrary.defaultID(for: style)), "\(style)")
+        }
+    }
+
+    func testIdentifiersAreUnique() {
+        XCTAssertEqual(Set(PaletteLibrary.all.map(\.id)).count, PaletteLibrary.all.count)
+    }
+
+    /// Chaque palette fournie reste lisible : contraste texte/fond d'au moins 4,5:1, en clair et en sombre.
+    func testPalettesAreReadable() {
+        for p in PaletteLibrary.all {
+            for c in [p.light, p.dark] {
+                XCTAssertGreaterThanOrEqual(CustomColors.contrast(c.ink, c.background), 4.5, "\(p.name)")
+            }
+        }
+    }
+
+    func testResolutionOrder() {
+        let custom = CustomColors(background: 0x123456, ink: 0xFFFFFF, accent: 0xFF0000)
+        XCTAssertEqual(PaletteLibrary.resolve(style: .affiche, paletteID: nil, custom: nil, dark: false).background, 0xC4361A)
+        XCTAssertEqual(PaletteLibrary.resolve(style: .affiche, paletteID: "sauge", custom: nil, dark: true).background, 0x17211A)
+        XCTAssertEqual(PaletteLibrary.resolve(style: .affiche, paletteID: "custom", custom: custom, dark: true).background, 0x123456)
+        // Une palette inconnue (supprimée d'une version future) retombe sur celle du style.
+        XCTAssertEqual(PaletteLibrary.resolve(style: .large, paletteID: "disparue", custom: nil, dark: false).background, 0xC9D4BC)
+    }
+
+    func testContrast() {
+        XCTAssertEqual(CustomColors.contrast(0x000000, 0xFFFFFF), 21, accuracy: 0.01)
+        XCTAssertEqual(CustomColors.contrast(0x777777, 0x777777), 1, accuracy: 0.01)
+    }
+
+    func testOldSnapshotsStillDecode() throws {
+        let json = #"{"version":1,"countdowns":[{"id":"6F1C2A3B-0000-4000-8000-000000000001","motto":"A","target":2000000000,"timeZoneID":"Europe/Paris","direction":"until","precision":"full","style":"didone","tone":"system","accent":false,"sortIndex":0}]}"#
+        let url = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString + ".json")
+        try Data(json.utf8).write(to: url)
+        let loaded = SnapshotStore(fileURL: url).load()
+        XCTAssertEqual(loaded.count, 1)
+        XCTAssertNil(loaded[0].paletteID)
+        XCTAssertNil(loaded[0].customColors)
+    }
+}

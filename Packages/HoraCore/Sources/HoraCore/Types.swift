@@ -20,8 +20,11 @@ public enum Precision: String, Codable, CaseIterable, Sendable, Identifiable {
     public var id: String { rawValue }
 }
 
-/// Les quatre styles typographiques.
+/// Les styles typographiques.
 public enum StyleID: String, Codable, CaseIterable, Sendable, Identifiable {
+    case affiche
+    case signal
+    case large
     case didone
     case grotesque
     case machine
@@ -39,6 +42,35 @@ public enum Tone: String, Codable, CaseIterable, Sendable, Identifiable {
     public var id: String { rawValue }
 }
 
+/// Couleurs libres choisies par l'utilisateur, en 0xRRGGBB.
+public struct CustomColors: Codable, Hashable, Sendable {
+    public var background: Int
+    public var ink: Int
+    public var accent: Int
+
+    public init(background: Int, ink: Int, accent: Int) {
+        self.background = background
+        self.ink = ink
+        self.accent = accent
+    }
+
+    /// Rapport de contraste WCAG entre le texte et le fond (1 à 21).
+    public var contrast: Double { CustomColors.contrast(ink, background) }
+
+    public static func contrast(_ a: Int, _ b: Int) -> Double {
+        let la = luminance(a), lb = luminance(b)
+        return (max(la, lb) + 0.05) / (min(la, lb) + 0.05)
+    }
+
+    public static func luminance(_ hex: Int) -> Double {
+        func channel(_ v: Int) -> Double {
+            let c = Double(v) / 255
+            return c <= 0.03928 ? c / 12.92 : pow((c + 0.055) / 1.055, 2.4)
+        }
+        return 0.2126 * channel((hex >> 16) & 0xFF) + 0.7152 * channel((hex >> 8) & 0xFF) + 0.0722 * channel(hex & 0xFF)
+    }
+}
+
 /// Instantané d'un compteur : une valeur simple, sans SwiftData, que l'app écrit dans le
 /// conteneur du groupe et que les widgets, les intentions et la pendule lisent.
 public struct CountdownSnapshot: Codable, Hashable, Sendable, Identifiable {
@@ -52,10 +84,15 @@ public struct CountdownSnapshot: Codable, Hashable, Sendable, Identifiable {
     public var tone: Tone
     public var accent: Bool
     public var sortIndex: Double
+    /// Palette choisie ; `nil` = celle du style.
+    public var paletteID: String?
+    /// Couleurs libres ; prioritaires sur la palette quand elles existent.
+    public var customColors: CustomColors?
 
     public init(id: UUID = UUID(), motto: String, target: Date, timeZoneID: String = TimeZone.current.identifier,
                 direction: Direction = .until, precision: Precision = .full, style: StyleID = .didone,
-                tone: Tone = .system, accent: Bool = false, sortIndex: Double = 0) {
+                tone: Tone = .system, accent: Bool = false, sortIndex: Double = 0,
+                paletteID: String? = nil, customColors: CustomColors? = nil) {
         self.id = id
         self.motto = motto
         self.target = target
@@ -66,6 +103,8 @@ public struct CountdownSnapshot: Codable, Hashable, Sendable, Identifiable {
         self.tone = tone
         self.accent = accent
         self.sortIndex = sortIndex
+        self.paletteID = paletteID
+        self.customColors = customColors
     }
 
     public var timeZone: TimeZone { TimeZone(identifier: timeZoneID) ?? .current }

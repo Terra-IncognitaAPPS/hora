@@ -11,6 +11,9 @@ enum HoraTypeface: String, CaseIterable {
     case interTight = "InterTight-Regular"
     case plexMono = "IBMPlexMono-Regular"
     case plexMonoMedium = "IBMPlexMono-Medium"
+    case archivo = "Archivo-SemiBold"
+    case bebas = "BebasNeue-Regular"
+    case unbounded = "Unbounded-Regular"
 
     var fileName: String {
         switch self {
@@ -21,17 +24,21 @@ enum HoraTypeface: String, CaseIterable {
         case .interTight: "InterTight"
         case .plexMono: "IBMPlexMono-Regular"
         case .plexMonoMedium: "IBMPlexMono-Medium"
+        case .archivo: "Archivo"
+        case .bebas: "BebasNeue-Regular"
+        case .unbounded: "Unbounded"
         }
     }
 
     var hasWeightAxis: Bool {
         switch self {
-        case .plexMono, .plexMonoMedium: false
+        case .plexMono, .plexMonoMedium, .bebas: false
         default: true
         }
     }
 
     var hasOpticalSizeAxis: Bool { self == .bodoni || self == .bodoniItalic }
+    var hasWidthAxis: Bool { self == .archivo }
 }
 
 /// Une spécification typographique : police, graisse, taille optique, fonctions OpenType.
@@ -39,11 +46,18 @@ struct TypeSpec {
     var face: HoraTypeface
     var weight: CGFloat? = nil
     var opticalSize: CGFloat? = nil
+    /// Chasse, en pourcentage (axe « wdth » d'Archivo : 62 à 125).
+    var width: CGFloat? = nil
     /// Fonctions OpenType activées : "tnum", "onum", "lnum", "smcp", "zero"…
     var features: [String] = []
     /// Approche, en em (multipliée par la taille).
     var trackingEm: CGFloat = 0
     var uppercase: Bool = false
+    var lowercase: Bool = false
+
+    func cased(_ text: String) -> String {
+        uppercase ? text.uppercased() : lowercase ? text.lowercased() : text
+    }
 
     func font(_ size: CGFloat) -> Font { HoraFonts.font(self, size: size) }
     func tracking(_ size: CGFloat) -> CGFloat { trackingEm * size }
@@ -83,6 +97,9 @@ enum HoraFonts {
         var variations: [NSNumber: NSNumber] = [:]
         if let weight = spec.weight, spec.face.hasWeightAxis {
             variations[axis("wght")] = NSNumber(value: Double(weight))
+        }
+        if let width = spec.width, spec.face.hasWidthAxis {
+            variations[axis("wdth")] = NSNumber(value: Double(width))
         }
         if spec.face.hasOpticalSizeAxis {
             // Taille optique : explicite, sinon la taille du corps, dans les bornes de l'axe (6–96).

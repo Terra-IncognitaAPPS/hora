@@ -106,6 +106,12 @@ struct CountdownFace: View {
     private func styled(layout: FaceLayout, s: CGFloat) -> some View {
         let ctx = FaceContext(content: content, colors: colors, s: s)
         switch (content.style, layout) {
+        case (.affiche, .square): AfficheFace.Square(ctx: ctx)
+        case (.affiche, .wide): AfficheFace.Wide(ctx: ctx)
+        case (.signal, .square): SignalFace.Square(ctx: ctx)
+        case (.signal, .wide): SignalFace.Wide(ctx: ctx)
+        case (.large, .square): LargeFace.Square(ctx: ctx)
+        case (.large, .wide): LargeFace.Wide(ctx: ctx)
         case (.didone, .square): DidoneFace.Square(ctx: ctx)
         case (.didone, .wide): DidoneFace.Wide(ctx: ctx)
         case (.grotesque, .square): GrotesqueFace.Square(ctx: ctx)
@@ -123,6 +129,9 @@ struct CountdownFace: View {
         let ctx = FaceContext(content: content, colors: colors, s: 1)
         return Group {
             switch content.style {
+            case .affiche: AfficheFace.Rectangular(ctx: ctx)
+            case .signal: SignalFace.Rectangular(ctx: ctx)
+            case .large: LargeFace.Rectangular(ctx: ctx)
             case .didone: DidoneFace.Rectangular(ctx: ctx)
             case .grotesque: GrotesqueFace.Rectangular(ctx: ctx)
             case .machine: MachineFace.Rectangular(ctx: ctx)
@@ -135,6 +144,9 @@ struct CountdownFace: View {
     private var accessoryCircular: some View {
         let ctx = FaceContext(content: content, colors: colors, s: 1)
         let (numberSpec, unitSpec, numberSize, unitSize): (TypeSpec, TypeSpec, CGFloat, CGFloat) = switch content.style {
+        case .affiche: (StyleBook.Affiche.number, StyleBook.Affiche.unit, 38, 8)
+        case .signal: (StyleBook.Signal.number, StyleBook.Signal.unit, 36, 10)
+        case .large: (StyleBook.Large.number, StyleBook.Large.unit, 24, 8)
         case .didone: (StyleBook.Didone.number, StyleBook.Didone.unit, 27, 9)
         case .grotesque: (StyleBook.Grotesque.number, StyleBook.Grotesque.unit, 28, 9)
         case .machine: (StyleBook.Machine.number, StyleBook.Machine.unit, 24, 9)
@@ -168,7 +180,7 @@ struct CountdownFace: View {
                 }
                 Text(number).hora(numberSpec, numberSize).foregroundStyle(ctx.colors.ink).widgetAccentable()
                 if content.style != .machine && !unit.isEmpty {
-                    Text(unit).hora(unitSpec, unitSize).foregroundStyle(ctx.colors.ink)
+                    Text(unitSpec.cased(unit)).hora(unitSpec, unitSize).foregroundStyle(ctx.colors.ink)
                 }
             }
             .padding(6)
@@ -187,12 +199,12 @@ struct FaceContext {
     var hasMotto: Bool { !content.motto.trimmingCharacters(in: .whitespaces).isEmpty }
 
     func motto(_ spec: TypeSpec, _ size: CGFloat) -> some View {
-        let text = spec.uppercase ? content.motto.uppercased() : content.motto
+        let text = spec.cased(content.motto)
         return Text(text).hora(spec, size * s).foregroundStyle(colors.motto)
     }
 
     func text(_ string: String, _ spec: TypeSpec, _ size: CGFloat) -> some View {
-        Text(spec.uppercase ? string.uppercased() : string).hora(spec, size * s).foregroundStyle(colors.ink)
+        Text(spec.cased(string)).hora(spec, size * s).foregroundStyle(colors.ink)
     }
 
     func secondary(_ spec: TypeSpec, _ size: CGFloat, alignment: Alignment) -> some View {

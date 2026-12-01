@@ -68,6 +68,12 @@ public enum HoraFormat {
     /// Phrase de l'état final, propre au style.
     public static func arrival(_ style: StyleID, _ lang: FaceLanguage = .current) -> String {
         switch (style, lang) {
+        case (.affiche, .fr): return "Maintenant"
+        case (.affiche, .en): return "Now"
+        case (.signal, .fr): return "Arrivé"
+        case (.signal, .en): return "Arrived"
+        case (.large, .fr): return "maintenant."
+        case (.large, .en): return "now."
         case (.didone, .fr): return "C'est maintenant."
         case (.didone, .en): return "It is now."
         case (.grotesque, .fr): return "Maintenant."
@@ -87,7 +93,7 @@ public enum HoraFormat {
         let y = c.year ?? 0, mo = c.month ?? 1, d = c.day ?? 1, h = c.hour ?? 0, mi = c.minute ?? 0
         let month = monthName(mo, lang)
         switch style {
-        case .didone:
+        case .didone, .affiche, .signal, .large:
             let base = lang == .fr ? "\(d) \(month) \(y)" : "\(month) \(d), \(y)"
             return withTime ? "\(base) · \(pad2(h)):\(pad2(mi))" : base
         case .grotesque:

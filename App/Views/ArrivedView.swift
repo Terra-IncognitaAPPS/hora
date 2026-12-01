@@ -51,18 +51,18 @@ struct ArrivedRow: View {
     @Environment(\.colorScheme) private var scheme
 
     var body: some View {
-        let colors = StylePalette.colors(style: snapshot.style, tone: snapshot.tone, scheme: scheme, accent: snapshot.accent)
+        let colors = StylePalette.colors(for: snapshot, scheme: scheme)
         let content = FaceContentBuilder.make(snapshot, at: Date(), rendering: .app)
         let mottoSpec = specs.0
         let dateSpec = specs.1
         let title = content.motto.isEmpty ? content.arrivalPhrase : content.motto
-        let titleSize: CGFloat = mottoSpec.uppercase ? 12 : 26
+        let titleSize: CGFloat = snapshot.style == .signal ? 30 : (mottoSpec.uppercase ? 14 : 26)
         VStack(alignment: alignment, spacing: 8) {
-            Text(mottoSpec.uppercase ? title.uppercased() : title)
+            Text(mottoSpec.cased(title))
                 .font(mottoSpec.font(titleSize))
                 .tracking(mottoSpec.tracking(titleSize))
                 .foregroundStyle(colors.ink)
-            Text(dateSpec.uppercase ? content.arrivalDateWithTime.uppercased() : content.arrivalDateWithTime)
+            Text(dateSpec.cased(content.arrivalDateWithTime))
                 .font(dateSpec.font(13))
                 .tracking(dateSpec.tracking(13))
                 .foregroundStyle(colors.ink.opacity(0.7))
@@ -78,6 +78,9 @@ struct ArrivedRow: View {
 
     private var specs: (TypeSpec, TypeSpec) {
         switch snapshot.style {
+        case .affiche: (StyleBook.Affiche.unit, StyleBook.Affiche.date)
+        case .signal: (StyleBook.Signal.motto, StyleBook.Signal.date)
+        case .large: (StyleBook.Large.arrival, StyleBook.Large.date)
         case .didone: (StyleBook.Didone.arrival, StyleBook.Didone.date)
         case .grotesque: (StyleBook.Grotesque.arrival, StyleBook.Grotesque.date)
         case .machine: (StyleBook.Machine.motto, StyleBook.Machine.date)

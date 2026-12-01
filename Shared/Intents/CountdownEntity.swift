@@ -49,11 +49,14 @@ struct CountdownQuery: EntityStringQuery {
 
 /// Style d'un widget : celui du compteur, ou une surcharge.
 enum StyleChoice: String, AppEnum {
-    case countdown, didone, grotesque, machine, editorial
+    case countdown, affiche, signal, large, didone, grotesque, machine, editorial
 
     static let typeDisplayRepresentation: TypeDisplayRepresentation = "Style"
     static let caseDisplayRepresentations: [StyleChoice: DisplayRepresentation] = [
         .countdown: "Celui du compteur",
+        .affiche: "Affiche",
+        .signal: "Signalétique",
+        .large: "Large",
         .didone: "Didone",
         .grotesque: "Grotesque",
         .machine: "Machine",
@@ -78,10 +81,38 @@ enum ToneChoice: String, AppEnum {
     var tone: Tone? { Tone(rawValue: rawValue) }
 }
 
+/// Palette d'un widget : celle du compteur, ou une palette de la bibliothèque.
+/// Les identifiants reprennent ceux de `PaletteLibrary`.
+enum PaletteChoice: String, AppEnum {
+    case countdown, vermillon, signal, sauge, outremer, lagune, poudre, aubergine, nuit, ambre
+    case papier, craie, acier, velin, contraste
+
+    static let typeDisplayRepresentation: TypeDisplayRepresentation = "Couleurs"
+    static let caseDisplayRepresentations: [PaletteChoice: DisplayRepresentation] = [
+        .countdown: "Celles du compteur",
+        .vermillon: "Vermillon",
+        .signal: "Signal",
+        .sauge: "Sauge",
+        .outremer: "Outremer",
+        .lagune: "Lagune",
+        .poudre: "Poudre",
+        .aubergine: "Aubergine",
+        .nuit: "Nuit",
+        .ambre: "Ambre",
+        .papier: "Papier",
+        .craie: "Craie",
+        .acier: "Acier",
+        .velin: "Vélin",
+        .contraste: "Contraste",
+    ]
+
+    var paletteID: String? { self == .countdown ? nil : rawValue }
+}
+
 /// Configuration d'un widget par appui long : le compteur, son style et son ton.
 struct ConfigureCountdownIntent: WidgetConfigurationIntent {
     static let title: LocalizedStringResource = "Compteur"
-    static let description = IntentDescription("Choisis le compteur affiché, et au besoin un autre style ou un autre ton.")
+    static let description = IntentDescription("Choisis le compteur affiché, et au besoin un autre style, d'autres couleurs ou un autre ton.")
 
     @Parameter(title: "Compteur")
     var countdown: CountdownEntity?
@@ -89,14 +120,19 @@ struct ConfigureCountdownIntent: WidgetConfigurationIntent {
     @Parameter(title: "Style", default: .countdown)
     var style: StyleChoice
 
+    @Parameter(title: "Couleurs", default: .countdown)
+    var palette: PaletteChoice
+
     @Parameter(title: "Ton", default: .countdown)
     var tone: ToneChoice
 
     init() {}
 
-    init(countdown: CountdownEntity?, style: StyleChoice = .countdown, tone: ToneChoice = .countdown) {
+    init(countdown: CountdownEntity?, style: StyleChoice = .countdown, palette: PaletteChoice = .countdown,
+         tone: ToneChoice = .countdown) {
         self.countdown = countdown
         self.style = style
+        self.palette = palette
         self.tone = tone
     }
 }
